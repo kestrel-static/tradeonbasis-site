@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="sweep" data-prod="1" data-fx="none" data-type-name="Bebas Neue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basis — Docs</title>
+<meta name="description" content="Everything about trading on Basis: account plans, loss limits, markets, orders, margin, payouts and how to verify the pool onchain.">
+<link rel="canonical" href="https://tradeonbasis.com/docs/">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Basis">
+<meta property="og:url" content="https://tradeonbasis.com/docs/">
+<meta property="og:title" content="Basis — Docs">
+<meta property="og:description" content="Everything about trading on Basis: account plans, loss limits, markets, orders, margin, payouts and how to verify the pool onchain.">
+<meta property="og:image" content="https://tradeonbasis.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Basis — Docs">
+<meta name="twitter:description" content="Everything about trading on Basis: account plans, loss limits, markets, orders, margin, payouts and how to verify the pool onchain.">
+<meta name="twitter:image" content="https://tradeonbasis.com/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css?v=24">
+<link rel="stylesheet" href="/css/sweep.css?v=25">
+<link rel="stylesheet" href="/css/type-fx.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=3">
+<link rel="stylesheet" href="/css/docs.css?v=2">
+<link rel="icon" href="/assets/basis-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/basis-mark.svg">
+<script>try{if(sessionStorage.getItem('basis-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><div class="mark"><span class="gl"><svg class="hlogo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g1" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g2" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></span><div class="cmd"></div></div><div class="bar"><i></i></div></div>
+<header class="site-header" id="header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Basis home"><svg class="logo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></a>
+    <nav aria-label="Sections"><a href="/#terminal">Markets</a><a href="/#try">Try a trade</a><a href="/#how-it-works">How it works</a><a href="/#pricing">Pricing</a><a href="/pool/">Pool</a><a href="/docs/" class="on">Docs</a><a href="/#faq">FAQ</a></nav>
+    <div class="right"><a class="btn small ghost" href="/pool/">Pool</a><a class="btn small primary" href="https://app.tradeonbasis.com/">Open the terminal</a><button class="btn menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </div>
+</header>
+<main id="top">
+  
+  
+  <div class="docs" id="docs">
+    <aside class="dnav" id="dnav">
+      <a class="dhead" href="/"><svg class="blogo" viewBox="0 -0.8 33.05 7.8" height="18" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><span class="tag">Docs</span><small>v1 · Dec 2026</small></a>
+      <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="docSearch" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+      <div class="grp"><b>Start here</b><a href="#welcome">Welcome to Basis</a><a href="#getting-started">Getting started</a><a href="#glossary">Glossary</a></div>
+      <div class="grp"><b>Accounts</b><a href="#plans">Account plans</a><a href="#instant">Instant</a><a href="#one-step">1-Step Open, Pro, Swift</a><a href="#loss-limits">Loss limits</a><a href="#prohibited">Prohibited behaviour</a></div>
+      <div class="grp"><b>Trading</b><a href="#markets">Markets</a><a href="#orders">Orders</a><a href="#margin">Margin &amp; liquidation</a><a href="#funding">Funding</a><a href="#terminal">The terminal</a></div>
+      <div class="grp"><b>Payouts</b><a href="#payouts">Payout requests</a><a href="#checkout">USDC checkout</a><a href="#transparency">Transparency</a></div>
+      <div class="grp"><b>Community</b><a href="#referrals">Referrals</a><a href="#points">Basis points</a><a href="#support">Support</a></div>
+    </aside>
+
+    <article class="darticle" id="darticle">
+      <section class="doc" id="welcome" data-group="Start here">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Start here</div>
+        <h1 data-title="Welcome to Basis">Welcome to <span class="gl"><svg class="hlogo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g1" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g2" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></span></h1>
+        <p class="lead">Basis is a decentralized prop firm. You trade a simulated account priced off the live Hyperliquid book and the live Montra pools, keep 80% of what you make, and get paid in USDC from a pool anyone can audit on HyperEVM.</p>
+        <h2 id="welcome-built">Built on</h2>
+        <div class="dbrands"><a href="https://hyperliquid.xyz" target="_blank" rel="noopener" class="hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><span><b>Hyperliquid</b><small>perps · spot · payouts</small></span></a><a href="https://montramarkets.xyz" target="_blank" rel="noopener"><svg class="montra" viewBox="0 0 450 342" aria-hidden="true"><path d="M259.159 89.329L354.471 0.00139487L449.783 0.00490694V157.868L304.024 157.866L449.783 273.104V341.64H331.06L259.159 217.222V341.64H190.623V217.222L118.726 341.604L0.00271331 341.64V273.104L145.755 157.866H0L0.00271331 0.00212551L95.3128 0L190.623 89.329V0.0181332H259.159V89.329Z" fill="currentColor"/></svg><span><b>Montra</b><small>launches on Elysium</small></span></a><a href="https://uniswap.org" target="_blank" rel="noopener"><img src="/assets/brand/uniswap.svg" alt="" width="20" height="22"><span><b>Uniswap</b><small>v4 pools</small></span></a><a href="https://www.circle.com/usdc" target="_blank" rel="noopener"><img src="/assets/brand/usdc.svg" alt="" width="20" height="20"><span><b>USDC</b><small>every payout</small></span></a></div>
+        <h2 id="welcome-how">How it fits together</h2>
+        <ul>
+          <li><b>Capital is simulated.</b> No order you place is sent to any exchange. Fills are computed against live depth so the prices are honest, and the market never moves because of you.</li>
+          <li><b>Payouts are real.</b> 80% of gross profit on a funded account, paid in native <span class="bl"><img src="/assets/brand/usdc.svg" alt="" width="14" height="14">USDC</span> from the <code>PayoutPool</code> contract, on demand, with no minimum trading days and no cooldown.</li>
+          <li><b>Rules are public.</b> Two numbers matter: a daily floor and a total floor. There is no consistency rule, no mandatory stop loss, no news restriction and no weekend lock.</li>
+          <li><b>No KYC to trade.</b> Sign in with a wallet or an email. One identity check applies before cumulative payouts pass $10,000, to keep one person on one set of accounts.</li>
+        </ul>
+        <h2 id="welcome-plans">The four accounts</h2>
+        <table>
+          <thead><tr><th>Plan</th><th>Evaluation</th><th>Target</th><th>Daily loss</th><th>Total loss</th><th>Lifetime</th><th>Payouts</th></tr></thead>
+          <tbody>
+            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Instant</td><td>None</td><td>—</td><td>3%</td><td>6%</td><td>90 days</td><td>Every 5 days, 1–5% of size</td></tr>
+            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>1-Step Open</td><td>1 step</td><td>10%</td><td>3%</td><td>6%</td><td>Unlimited</td><td>On demand from $25</td></tr>
+            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>1-Step Pro</td><td>1 step</td><td>12%</td><td>3%</td><td>5%</td><td>Unlimited</td><td>On demand from $25</td></tr>
+            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>1-Step Swift</td><td>1 step</td><td>9%</td><td>3%</td><td>3%</td><td>Unlimited</td><td>On demand from $25</td></tr>
+          </tbody>
+        </table>
+        <p>Every plan carries the 80/20 split. A 90/10 split is a checkbox at checkout for 20% more on the fee.</p>
+      </section>
+
+      <section class="doc" id="getting-started" data-group="Start here">
+        <h1>Getting started</h1>
+        <p class="lead">From nothing to a funded account in three steps. There is no form longer than a wallet signature.</p>
+        <h2 id="gs-signin">Sign in</h2>
+        <ol>
+          <li>Open <a href="https://app.tradeonbasis.com/">the terminal</a> and press <b>Connect</b>. Use a wallet, an email or Google. A wallet is created for email sign-ins so payouts have somewhere to land.</li>
+          <li>Pick a handle. It is what the leaderboard shows; you can change it once a month.</li>
+        </ol>
+        <h2 id="gs-buy">Buy an account</h2>
+        <ol>
+          <li>Choose a plan and a size: $5K, $10K, $25K or $50K. $100K is coming.</li>
+          <li>Pay the one-time fee in <span class="bl"><img src="/assets/brand/usdc.svg" alt="" width="14" height="14">USDC</span> on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>HyperEVM</span>, or bridge from any chain at checkout (see <a href="#checkout">USDC checkout</a>).</li>
+          <li>The account opens in the same block. The fee is your entire risk; there are no monthly charges and nothing is deducted from a payout.</li>
+        </ol>
+        <h2 id="gs-trade">Make the first trade</h2>
+        <ol>
+          <li>Pick a market. Perps on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span>, launches on <span class="bl"><svg class="montra" viewBox="0 0 450 342" aria-hidden="true"><path d="M259.159 89.329L354.471 0.00139487L449.783 0.00490694V157.868L304.024 157.866L449.783 273.104V341.64H331.06L259.159 217.222V341.64H190.623V217.222L118.726 341.604L0.00271331 341.64V273.104L145.755 157.866H0L0.00271331 0.00212551L95.3128 0L190.623 89.329V0.0181332H259.159V89.329Z" fill="currentColor"/></svg>Montra</span>, spot pairs and stock perps all live in one list.</li>
+          <li>Choose leverage, size and optionally a take-profit and stop-loss. Margin per position is capped at 25% of balance.</li>
+          <li>Go long or short. Your equity, the daily floor, the total floor and the target update on every tick.</li>
+        </ol>
+        <div class="callout"><b>Pending payment?</b> If the USDC arrived but the account did not open within two blocks, the transfer is in the queue on <a href="/pool/#ledger">the pool page</a>. It opens by itself; nothing is lost.</div>
+      </section>
+
+      <section class="doc" id="glossary" data-group="Start here">
+        <h1>Glossary</h1>
+        <p class="lead">The words this site uses, and exactly what they mean.</p>
+        <table>
+          <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Initial size</td><td>The nominal balance an account starts with: $5,000 to $50,000. Floors and targets are measured against it.</td></tr>
+            <tr><td>Equity</td><td>Balance plus open P&amp;L marked at the current mark price, net of fees and funding so far.</td></tr>
+            <tr><td>Daily floor</td><td>97% of the balance at 00:00 UTC, adjusted for payouts that day. Equity at or under it ends the account.</td></tr>
+            <tr><td>Total floor</td><td>A fixed percentage of initial size (94%, 95% or 97% by plan). It never trails up.</td></tr>
+            <tr><td>Target</td><td>The equity level that upgrades an evaluation to funded: initial size plus 9%, 10% or 12%.</td></tr>
+            <tr><td>Mark price</td><td>Hyperliquid's mark for perps, the pool mid for Montra launches. Used for P&amp;L, floors and liquidation.</td></tr>
+            <tr><td>Gross profit</td><td>Equity above initial size on a funded account at the moment you request a payout.</td></tr>
+            <tr><td>Ledger root</td><td>The Merkle root of your full trade history, posted on <code>LedgerRegistry</code> when you request a payout.</td></tr>
+            <tr><td>Reserve</td><td>The pool's floor, currently $30,000. Below it, requests queue and are paid as fees arrive.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc" id="plans" data-group="Accounts">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Accounts</div>
+        <h1>Account plans</h1>
+        <p class="lead">One fee, paid once, in USDC. Indicative until the pool parameters are final; the live price is always the one on the card.</p>
+        <table>
+          <thead><tr><th>Size</th><th>Instant</th><th>1-Step Open</th><th>1-Step Pro</th><th>1-Step Swift</th></tr></thead>
+          <tbody>
+            <tr><td>$5,000</td><td>$149</td><td>$39</td><td>$29</td><td>$17</td></tr>
+            <tr><td>$10,000</td><td>$299</td><td>$79</td><td>$59</td><td>$42</td></tr>
+            <tr><td>$25,000</td><td>$699</td><td>$199</td><td>$139</td><td>$99</td></tr>
+            <tr><td>$50,000</td><td>$1,349</td><td>$379</td><td>$259</td><td>$189</td></tr>
+          </tbody>
+        </table>
+        <h2 id="plans-caps">Allocation caps</h2>
+        <ul>
+          <li>Instant: no single account above $25,000; $50,000 combined per person.</li>
+          <li>Funded 1-Step: $200,000 combined per person. Evaluations are uncapped; run as many as you like.</li>
+          <li>Up to 8 open positions per account; margin per position capped at 25% of balance at entry.</li>
+        </ul>
+        <h2 id="plans-split">The split</h2>
+        <p>80/20 on every plan. Referral commissions come out of the firm's 20%, never yours. The 90/10 upgrade costs 20% more on the fee and applies to every payout for the life of the account.</p>
+        <div class="callout"><b>Worked example, $25K Open.</b> Fee $199. Hit $27,500 → funded. Make $1,200 gross → request → <b>$960 USDC</b> to your wallet, balance resets to $25,000, trade on.</div>
+      </section>
+
+      <section class="doc" id="instant" data-group="Accounts">
+        <h1>Instant</h1>
+        <p class="lead">No evaluation. The account is funded the moment the fee lands, and the first payout can be requested five days after the first trade.</p>
+        <ul>
+          <li><b>Floors:</b> daily 3%, total 6% of initial size, static.</li>
+          <li><b>Lifetime:</b> 90 days from activation. Unused days are not refunded.</li>
+          <li><b>Payouts:</b> first request 120 hours after the first trade, then 120 hours after the last paid request. Each request is between 1% and 5% of initial size. Anything above 5% is forfeited when the request settles, so request on time.</li>
+          <li><b>Referrals:</b> purchase commission only; no payout commission on Instant.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="one-step" data-group="Accounts">
+        <h1>1-Step Open, Pro and Swift</h1>
+        <p class="lead">One evaluation, no time limit, no minimum days. Hit the target and a funded account at the same size opens in the same block, even with positions open.</p>
+        <table>
+          <thead><tr><th></th><th>Open</th><th>Pro</th><th>Swift</th></tr></thead>
+          <tbody>
+            <tr><td>Target</td><td>10%</td><td>12%</td><td>9%</td></tr>
+            <tr><td>Daily floor</td><td>3%</td><td>3%</td><td>3%</td></tr>
+            <tr><td>Total floor</td><td>6% (94% of size)</td><td>5% (95% of size)</td><td>3% (97% of size)</td></tr>
+            <tr><td>Fee, $25K</td><td>$199</td><td>$139</td><td>$99</td></tr>
+            <tr><td>Payout commission to referrers</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          </tbody>
+        </table>
+        <h2 id="one-step-pass">Passing</h2>
+        <p>The target counts open P&amp;L net of fees and funding. The moment equity touches it, the evaluation freezes, open positions close at available liquidity, and a funded account opens at initial size with a new account ID. Evaluation profit is never paid and does not carry over.</p>
+        <h2 id="one-step-funded">Funded</h2>
+        <p>Same floors, same markets, same leverage. Payouts on demand from $25 of gross profit; every payout resets the balance to initial size. No cap on how much or how often.</p>
+      </section>
+
+      <section class="doc" id="loss-limits" data-group="Accounts">
+        <h1>Loss limits</h1>
+        <p class="lead">Two floors. Both are checked on equity, including open P&amp;L, on every tick. Touch either and the account ends.</p>
+        <h2 id="ll-daily">Daily floor</h2>
+        <pre><code>daily_floor = 0.97 × balance_at_00:00_UTC ± payouts_today
+example     = 0.97 × 25,000 = 24,250</code></pre>
+        <p>Measured against the balance at the UTC midnight roll, after that hour's funding. Resets every day. An account that starts the day at $26,000 has a floor of $25,220, not $24,250.</p>
+        <h2 id="ll-total">Total floor</h2>
+        <pre><code>total_floor = (1 − total_loss) × initial_size
+Open        = 0.94 × 25,000 = 23,500
+Pro         = 0.95 × 25,000 = 23,750
+Swift       = 0.97 × 25,000 = 24,250</code></pre>
+        <p>Static. It is set when the account opens and never moves up as you make money. Payouts reset the balance to initial size, so the floor keeps the same distance below it.</p>
+        <h2 id="ll-breach">What a breach looks like</h2>
+        <ul>
+          <li>Open orders cancelled; positions closed at available liquidity. The closing fill can land below the floor; what counts is the touch.</li>
+          <li>The account moves to <b>Ended</b>. Its history stays visible to you. No payout is possible from it.</li>
+          <li>There is no appeal for a floor breach; the ledger shows the tick. There is no penalty either: buy another account whenever you like.</li>
+        </ul>
+        <h2 id="ll-not">What is not a rule</h2>
+        <p>No consistency score. No minimum trading days. No mandatory stop loss. No news lock, no overnight or weekend restriction, no maximum lot size beyond the 25% margin cap.</p>
+      </section>
+
+      <section class="doc" id="prohibited" data-group="Accounts">
+        <h1>Prohibited behaviour</h1>
+        <p class="lead">Everything here is about one thing: the simulated account must only make money a real account could have made. Accounts are reviewed at random and at every payout request.</p>
+        <ol>
+          <li>Exploiting stale prices, latency, or any error in the fill engine.</li>
+          <li>Wash trading, or trading in a way that only works because the fill is simulated.</li>
+          <li>Offsetting hedges across your own Basis accounts, across firms, or across correlated markets.</li>
+          <li>Copy trading another trader, or being copied, between Basis accounts.</li>
+          <li>Sharing an account; sharing a device, household or IP between different people's accounts.</li>
+          <li>Account cycling: buying accounts to take maximum-risk bets with the expectation that one survives.</li>
+          <li>Trading on information that is not public.</li>
+          <li>Front-running Montra launches with knowledge of an upcoming deploy.</li>
+          <li>Switching strategy between evaluation and funded on a 1-Step account so that the evaluation was not a test of what you trade funded.</li>
+        </ol>
+        <p>Trading the same idea on several of your own accounts in the same direction is allowed. A confirmed breach ends the accounts involved, blocks payouts from them, and goes on the public ledger as a disputed request. Appeals go through Discord with a human on the other side.</p>
+      </section>
+
+      <section class="doc" id="markets" data-group="Trading">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Trading</div>
+        <h1>Markets</h1>
+        <p class="lead">Every market on the list is live, priced from its source every second. The list on <a href="https://app.tradeonbasis.com/">the terminal</a> is the authoritative one.</p>
+        <table>
+          <thead><tr><th>Group</th><th>Source</th><th>What</th><th>Max leverage</th><th>Taker · maker</th></tr></thead>
+          <tbody>
+            <tr><td>Perps</td><td><span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span></td><td>Every perp on the main book, BTC to the newest listing</td><td>Hyperliquid's cap, max 20×</td><td>0.035% · 0.010%</td></tr>
+            <tr><td>Launches</td><td><span class="bl"><svg class="montra" viewBox="0 0 450 342" aria-hidden="true"><path d="M259.159 89.329L354.471 0.00139487L449.783 0.00490694V157.868L304.024 157.866L449.783 273.104V341.64H331.06L259.159 217.222V341.64H190.623V217.222L118.726 341.604L0.00271331 341.64V273.104L145.755 157.866H0L0.00271331 0.00212551L95.3128 0L190.623 89.329V0.0181332H259.159V89.329Z" fill="currentColor"/></svg>Montra</span> on Elysium</td><td>Any <span class="bl"><img src="/assets/brand/uniswap.svg" alt="" width="14" height="14">Uniswap</span> v4 pool past its 30-minute anti-snipe window with ≥ $25K liquidity</td><td>1× long, 1× short</td><td>pool fee + 0.1%</td></tr>
+            <tr><td>Spot</td><td><span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span> spot</td><td>HYPE, PURR and the rest of the spot book, quoted in USDC</td><td>1×</td><td>0.035% · 0.010%</td></tr>
+            <tr><td>Stocks</td><td><span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span> xyz</td><td>Stock, index and commodity perps: NVDA, TSLA, SPX, gold, oil and more</td><td>Hyperliquid's cap, max 10×</td><td>0.035% · 0.010%</td></tr>
+          </tbody>
+        </table>
+        <p>Pools drop out of the tradable set when liquidity falls under the threshold; open positions in them can still be closed. Delisted perps are closed at the final mark.</p>
+      </section>
+
+      <section class="doc" id="orders" data-group="Trading">
+        <h1>Orders</h1>
+        <ul>
+          <li><b>Market.</b> Filled against live depth. If the full size is not available within 0.5% of mid, the order is refused, not partially filled.</li>
+          <li><b>Limit (GTC).</b> Triggers when the mark trades through your price, then fills as a market order at that moment's depth.</li>
+          <li><b>Take profit and stop loss.</b> Attached to a position, triggered on the mark, filled as market. Drag them on the chart or set them in the ticket.</li>
+          <li><b>Launches.</b> Fills are simulated swaps against the pool's constant-product reserves, including the pool fee tier and any anti-snipe fee. Price impact is shown on the ticket before you confirm.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="margin" data-group="Trading">
+        <h1>Margin &amp; liquidation</h1>
+        <p class="lead">Isolated margin per position. Margin is capped at 25% of balance at entry.</p>
+        <pre><code>notional     = margin × leverage
+liquidation  = entry × (1 ∓ 0.90 / leverage)      // long: minus, short: plus
+example      = 62.70 × (1 − 0.90 / 10) = 57.06</code></pre>
+        <p>A position is liquidated when its open loss reaches 90% of its margin. The whole margin is lost; the remaining 10% covers the simulated close. Liquidation is a loss like any other and counts against both floors.</p>
+      </section>
+
+      <section class="doc" id="funding" data-group="Trading">
+        <h1>Funding</h1>
+        <p>Perp positions pay or receive Hyperliquid's funding rate, charged at every UTC hour boundary on the position's notional at the mark. Launch and spot positions pay no funding. Funding shows on the position and in history as its own line.</p>
+      </section>
+
+      <section class="doc" id="terminal" data-group="Trading">
+        <h1>The terminal</h1>
+        <p class="lead">One screen: markets on the left, chart in the middle, the ticket on the right, the account bar on top. It is the same terminal on <a href="https://app.tradeonbasis.com/">the demo</a> and on a funded account.</p>
+        <ul>
+          <li><b>Account bar.</b> Equity, open P&amp;L, both floors, the target and a progress track between the total floor and the target.</li>
+          <li><b>Chart.</b> 1m, 5m, 15m and 1h candles from the source, a crosshair with price and time, and draggable TP and SL lines with live P&amp;L at each.</li>
+          <li><b>Ticket.</b> Leverage, TP and SL chips, long, short, close. Liquidation distance updates with leverage.</li>
+          <li><b>Activity.</b> The open position, the fill history, and the account's rules in one place so you never have to leave the screen to check them.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="payouts" data-group="Payouts">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Payouts</div>
+        <h1>Payout requests</h1>
+        <p class="lead">On demand on a funded 1-Step account, from $25 of gross profit, with no first-payout wait and no cooldown. Close all positions and orders first.</p>
+        <div class="callout brand"><span class="bl"><img src="/assets/brand/usdc.svg" alt="" width="14" height="14">USDC</span> Every payout is native USDC on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>HyperEVM</span>, sent by the <code>PayoutPool</code> contract straight to the wallet on your profile. No bank, no third party, no screenshot.</div>
+        <pre><code>gross     = equity − initial_size
+to_you    = gross × 0.80          // 0.90 with the upgrade
+example   = (26,200 − 25,000) × 0.80 = 960 USDC</code></pre>
+        <h2 id="payouts-stages">The four stages</h2>
+        <ol>
+          <li><b>Requested.</b> The risk engine re-checks every rule over the full history and posts the ledger root on <code>LedgerRegistry</code>.</li>
+          <li><b>Verified.</b> A 24-hour window. Anyone can dispute the request against the posted root with a 50 USDC bond. A clean window verifies it.</li>
+          <li><b>Paid.</b> <code>PayoutPool.pay(requestId)</code> sends 80% of gross to your wallet and routes the 20%. The tx hash is recorded on the request.</li>
+          <li><b>Finalized.</b> The indexer confirms the exact transfer. The balance resets to initial size and the request becomes a permanent public record.</li>
+        </ol>
+        <h2 id="payouts-queue">Queueing</h2>
+        <p>If available liquidity is under the request amount, the request waits in order; the queue is public on <a href="/pool/#ledger">the pool page</a>. Traders' 80% is paid before anything goes to the team.</p>
+        <h2 id="payouts-credit">Account credit</h2>
+        <p>Any payout can be taken as account credit instead of USDC, at a 5% discount on the next purchase. Credit never expires and shows on your profile.</p>
+      </section>
+
+      <section class="doc" id="checkout" data-group="Payouts">
+        <h1>USDC checkout</h1>
+        <ul>
+          <li>Fees are paid in native USDC on HyperEVM. From another chain, the checkout bridges for you and the invoice shows the total before you sign.</li>
+          <li>Payouts land in the wallet on your profile. Change it any time; a change takes effect after the next 24-hour window.</li>
+          <li>Fees are non-refundable once trading starts. An account with no trades can be refunded within 24 hours of purchase, less gas.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="transparency" data-group="Payouts">
+        <h1>Transparency</h1>
+        <p class="lead">Five contracts on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>HyperEVM</span>, one timelock, no custody. Everything on the pool page can be checked against the chain in under a minute.</p>
+        <table>
+          <thead><tr><th>Contract</th><th>Does</th></tr></thead>
+          <tbody>
+            <tr><td><code>PayoutPool</code></td><td>Holds the pool's USDC. Only <code>pay(requestId)</code> can move it, only to the trader on the request.</td></tr>
+            <tr><td><code>Insurance</code></td><td>The $30,000 reserve. Draws only when the pool is under the reserve and a request is due.</td></tr>
+            <tr><td><code>Checkout</code></td><td>Takes fees and routes them: 97% (1-Step) or 99% (Instant) to the pool, the rest to the treasury, referral commissions to referrers.</td></tr>
+            <tr><td><code>LedgerRegistry</code></td><td>Stores a ledger root per request. The hosted ledger file hashes to it.</td></tr>
+            <tr><td><code>Treasury</code></td><td>A 3-of-4 Safe behind a 48-hour timelock. Parameter changes are announced with their calldata before they execute.</td></tr>
+          </tbody>
+        </table>
+        <h2 id="transparency-verify">Verify a payout</h2>
+        <ol>
+          <li>Read <code>balanceOf(PayoutPool)</code> on the USDC contract. It matches the pool page within one block.</li>
+          <li>Pick a request on the ledger. Fetch its root from <code>LedgerRegistry</code>; hash the hosted ledger file and compare.</li>
+          <li>Open the tx hash on a Paid row. It is a plain USDC transfer from the pool to the trader for 80% of gross, to the cent.</li>
+        </ol>
+      </section>
+
+      <section class="doc" id="referrals" data-group="Community">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Community</div>
+        <h1>Referrals</h1>
+        <ul>
+          <li>15% of every purchase your referrals make, in USDC, paid with the purchase.</li>
+          <li>12% of every payout your referrals take on Open and Pro accounts, out of the firm's 20%. Swift and Instant pay purchase commission only.</li>
+          <li>Your referrals get 5% off their first purchase. Links and stats are on your profile.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="points" data-group="Community">
+        <h1>Basis points</h1>
+        <p>Points accrue for volume traded, accounts passed and traders referred. They show on your profile and the leaderboard. Redeem 10,000 for 5% off a purchase or 18,000 for 10% off. No token is promised, and points are not one.</p>
+      </section>
+
+      <section class="doc" id="support" data-group="Community">
+        <h1>Support</h1>
+        <p>Discord is the front door; a human answers within the day. Disputes and appeals go through a ticket there, with the request ID. Status for the pool, the indexer and the price feeds is on the pool page. If a rule is not in these docs, it is not a rule.</p>
+        <div class="row"><a class="btn primary" href="https://app.tradeonbasis.com/">Open the terminal</a><a class="btn" href="/pool/">See the pool</a></div>
+      </section>
+    </article>
+
+    <aside class="dtoc" id="dtoc"><b>On this page</b><div id="tocList"></div></aside>
+  </div>
+</main>
+<footer class="site-footer spot sweep" id="footer">
+  <div class="tiles dim mk"></div><div class="tiles lit mk"></div><div class="beam"></div>
+  <div class="closing">
+    <div class="wrap">
+      <h2>Long it, short it. <em>Get paid in USDC<svg class="usdc" aria-hidden="true" data-name="86977684-12db-4850-8f30-233a7c267d11" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000">
+  <path d="M1000 2000c554.17 0 1000-445.83 1000-1000S1554.17 0 1000 0 0 445.83 0 1000s445.83 1000 1000 1000z" fill="#2775ca"/>
+  <path d="M1275 1158.33c0-145.83-87.5-195.83-262.5-216.66-125-16.67-150-50-150-108.34s41.67-95.83 125-95.83c75 0 116.67 25 137.5 87.5 4.17 12.5 16.67 20.83 29.17 20.83h66.66c16.67 0 29.17-12.5 29.17-29.16v-4.17c-16.67-91.67-91.67-162.5-187.5-170.83v-100c0-16.67-12.5-29.17-33.33-33.34h-62.5c-16.67 0-29.17 12.5-33.34 33.34v95.83c-125 16.67-204.16 100-204.16 204.17 0 137.5 83.33 191.66 258.33 212.5 116.67 20.83 154.17 45.83 154.17 112.5s-58.34 112.5-137.5 112.5c-108.34 0-145.84-45.84-158.34-108.34-4.16-16.66-16.66-25-29.16-25h-70.84c-16.66 0-29.16 12.5-29.16 29.17v4.17c16.66 104.16 83.33 179.16 220.83 200v100c0 16.66 12.5 29.16 33.33 33.33h62.5c16.67 0 29.17-12.5 33.34-33.33v-100c125-20.84 208.33-108.34 208.33-220.84z" fill="#fff"/>
+  <path d="M787.5 1595.83c-325-116.66-491.67-479.16-370.83-800 62.5-175 200-308.33 370.83-370.83 16.67-8.33 25-20.83 25-41.67V325c0-16.67-8.33-29.17-25-33.33-4.17 0-12.5 0-16.67 4.16-395.83 125-612.5 545.84-487.5 941.67 75 233.33 254.17 412.5 487.5 487.5 16.67 8.33 33.34 0 37.5-16.67 4.17-4.16 4.17-8.33 4.17-16.66v-58.34c0-12.5-12.5-29.16-25-37.5zM1229.17 295.83c-16.67-8.33-33.34 0-37.5 16.67-4.17 4.17-4.17 8.33-4.17 16.67v58.33c0 16.67 12.5 33.33 25 41.67 325 116.66 491.67 479.16 370.83 800-62.5 175-200 308.33-370.83 370.83-16.67 8.33-25 20.83-25 41.67V1700c0 16.67 8.33 29.17 25 33.33 4.17 0 12.5 0 16.67-4.16 395.83-125 612.5-545.84 487.5-941.67-75-237.5-258.34-416.67-487.5-491.67z" fill="#fff"/>
+</svg>.</em><span class="row2">On <span class="kw"><span class="gl"><svg class="hlogo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g1" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g2" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></span>.</span></span></h2>
+      <p>Simulated capital. Real payouts. A pool anyone can audit. One fee, no KYC, and no human deciding whether you get paid.</p>
+      <div class="row"><a class="btn primary" href="/#pricing">Choose an evaluation</a><a class="btn" href="https://app.tradeonbasis.com/">Open the terminal</a></div>
+    </div>
+  </div>
+  <div class="wrap inner">
+    <div class="ftop">
+      <div class="fbrand">
+        <a class="brand" href="/"><svg class="logo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></a>
+        <p>Simulated capital, real USDC payouts, a pool anyone can audit. Perps on Hyperliquid, launches on Montra, no KYC to trade.</p>
+        <a class="powered" href="https://hyperliquid.xyz" target="_blank" rel="noopener"><span>Powered by</span><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><b>Hyperliquid</b></a>
+      </div>
+      <nav class="fcol" aria-label="Product"><b>Product</b><a href="https://app.tradeonbasis.com/">Terminal</a><a href="/#try">Try a trade</a><a href="/#pricing">Accounts</a><a href="/#calculator">Payout calculator</a><a href="/pool/">Payout pool</a></nav>
+      <nav class="fcol" aria-label="Trust"><b>Trust</b><a href="/docs/">Docs</a><a href="/docs/#loss-limits">Loss limits</a><a href="/docs/#payouts">Payouts</a><a href="/docs/#transparency">Transparency</a><a href="/#faq">Questions</a></nav>
+      <nav class="fcol" aria-label="Community"><b>Community</b><a href="#" rel="noopener">Discord</a><a href="#" rel="noopener">X</a><a href="#">Affiliates</a><a href="#">Brand kit</a></nav>
+      <div class="fstat">
+        <span class="k">Payout pool</span>
+        <b class="num"><span data-count="184320">0</span> <small>USDC</small></b>
+        <span class="k"><i class="live">Live</i> on HyperEVM · paid within 24h</span>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 Basis · Accounts are simulated; no order is sent to any exchange. Fees are non-refundable once trading starts. Not offered where prohibited.</span>
+      
+    </div>
+  </div>
+</footer>
+<script src="/js/hl.js?v=10"></script>
+<script src="/js/montra.js?v=2"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/sim.js?v=5"></script>
+<script src="/js/type.js?v=4"></script>
+<script src="/js/fx.js?v=15"></script>
+<script src="/js/docs.js?v=3"></script>
+</body>
+</html>

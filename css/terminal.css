@@ -1,0 +1,136 @@
+/* Basis · Terminal page. Loaded after pages.css; theme variables come from base.css + sweep.css.
+   Adds the order book / trades column, funding countdown, price pulse and keyboard strip. */
+
+/* four columns on a wide screen: markets | chart | book | ticket */
+.term { grid-template-columns: 272px minmax(0, 1fr) 232px 316px; grid-template-rows: auto auto auto; }
+.tmain { display: contents; }
+.term .chart { grid-column: 2; grid-row: 2; min-width: 0; }
+.term #tlog { grid-column: 2 / 5; grid-row: 3; }
+.mkts { grid-row: 2 / 4; }
+.term .order { grid-column: 4; grid-row: 2; align-self: stretch; position: static; top: auto; }
+.term .order .keys { margin-top: auto; }
+.book { grid-column: 3; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; min-height: 0; isolation: isolate; }
+.term .book { position: static; overflow: hidden; }
+.book .bkbody { flex: 1; display: flex; flex-direction: column; }
+.book .bkbody > section { flex: 1; display: flex; flex-direction: column; }
+.book .bkbody > section.hidden { display: none; }
+.book .imb { margin-top: auto; }
+.book .trows { flex: 1; }
+.book .head { padding: 10px 12px; }
+.book .head .tabs { padding: 2px; }
+.book .head .tabs button { height: 26px; padding: 0 10px; font-size: 11.5px; }
+.book .bksym { gap: 8px; font-size: 10px; }
+.book .bksym .live { font-size: 9.5px; letter-spacing: .18em; }
+.book .bkbody { position: relative; min-height: 0; }
+/* faint scanlines + grid, under the rows */
+.book .bkbody::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px), linear-gradient(90deg, transparent calc(100% - 1px), rgba(255,255,255,.035) 0) 0 0 / 33.33% 100%; }
+.book .bkbody > section { position: relative; z-index: 1; }
+.book .hidden { display: none; }
+.book .bkhead, .book .r, .book .t { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 0 12px; font: 500 11.5px var(--font-mono); font-variant-numeric: tabular-nums; }
+.book .bkhead { height: 26px; align-items: center; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.book .bkhead span:not(:first-child), .book .r span:not(:first-child), .book .t span:not(:first-child) { text-align: right; }
+.book .side { display: flex; flex-direction: column; }
+.book .r { position: relative; height: 21px; align-items: center; color: var(--ink-2); cursor: default; }
+.book .r > span { position: relative; z-index: 1; }
+.book .r .px { font-weight: 600; }
+.book .asks .r .px { color: var(--down); } .book .bids .r .px { color: var(--up); }
+.book .r i { position: absolute; top: 2px; bottom: 2px; right: 0; width: var(--w, 0%); opacity: .2; transition: width .35s var(--ease, ease); border-radius: 1px 0 0 1px; }
+.book .asks .r i { background: var(--down); } .book .bids .r i { background: var(--up); }
+.book .r b { position: absolute; top: 0; bottom: 0; right: 0; width: var(--c, 0%); border-left: 1px solid; opacity: .22; pointer-events: none; }
+.book .asks .r b { border-color: var(--down); } .book .bids .r b { border-color: var(--up); }
+.book .r:hover { background: var(--accent-soft); color: var(--ink); }
+.book .r:hover::after { content: "Σ " attr(data-cum); position: absolute; left: 12px; top: -22px; z-index: 3; padding: 2px 6px; border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font: 500 10px var(--font-mono); white-space: nowrap; pointer-events: none; }
+.book .asks .r:first-child:hover::after { top: 100%; }
+.book .r.chg > span.sz { animation: bk-flash .7s ease-out; }
+.book .asks .r.chg > span.sz { color: var(--down); } .book .bids .r.chg > span.sz { color: var(--up); }
+@keyframes bk-flash { 0% { background: var(--accent-soft); color: var(--ink); } 100% { background: transparent; } }
+.book .spread { display: flex; justify-content: space-between; align-items: center; gap: 6px; height: 30px; padding: 0 12px; white-space: nowrap; overflow: hidden; margin: 2px 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); background: linear-gradient(90deg, rgba(55,214,122,.05), transparent 40%, transparent 60%, rgba(255,90,90,.05)); font: 500 11px var(--font-mono); }
+.book .spread b { font-size: 13px; color: var(--ink); font-weight: 600; transition: color .25s; }
+.book .spread b.tick-up { color: var(--up); } .book .spread b.tick-down { color: var(--down); }
+.book .spread span { color: var(--muted); font-size: 10px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .book .spread i { font-style: normal; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; } .book .spread em { font-style: normal; color: var(--ink-2); }
+.book .imb { padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.book .imb .bar { height: 4px; background: var(--down); border-radius: 2px; overflow: hidden; opacity: .9; }
+.book .imb .bar i { display: block; height: 100%; background: var(--up); transition: width .6s var(--ease, ease); box-shadow: 0 0 10px var(--up); }
+.book .imb .lbl { display: flex; justify-content: space-between; margin-top: 6px; font: 500 9.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+/* trades tape */
+.book .trows { max-height: 594px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
+.book .t { height: 22px; align-items: center; color: var(--ink-2); border-top: 1px solid var(--line); }
+.book .t:first-child { border-top: 0; }
+.book .t .px { font-weight: 600; } .book .t.b .px { color: var(--up); } .book .t.a .px { color: var(--down); }
+.book .t .tm { color: var(--muted); font-size: 10.5px; }
+.book .t.new { animation: t-in .5s var(--ease, ease) both; }
+.book .t.b.new { box-shadow: inset 2px 0 0 var(--up); } .book .t.a.new { box-shadow: inset 2px 0 0 var(--down); }
+@keyframes t-in { 0% { transform: translateY(-8px); opacity: 0; background: var(--accent-soft); } 100% { transform: none; opacity: 1; background: transparent; } }
+.book .empty { padding: 26px 12px; color: var(--muted); font: 12px var(--font); text-align: center; }
+
+/* chart ticker: price pulses on every tick */
+.term .chart .ticker .price span:first-child { transition: color .25s, text-shadow .25s; }
+.term .chart .ticker .price span:first-child.tick-up { color: var(--up); text-shadow: 0 0 18px rgba(55,214,122,.55); }
+.term .chart .ticker .price span:first-child.tick-down { color: var(--down); text-shadow: 0 0 18px rgba(255,90,90,.55); }
+/* funding countdown */
+.tstats .fund em { font-style: normal; color: var(--muted); margin-left: 6px; letter-spacing: .04em; }
+.tstats .fund em::before { content: "in "; }
+.tstats .fund em.soon { color: var(--ink); }
+
+/* markets list: numbers right, active row loud */
+.mlist .mrow .px, .mlist .mrow .chg { text-align: right; font-variant-numeric: tabular-nums; }
+.mlist .mrow.on { background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); box-shadow: inset 3px 0 0 var(--ink); }
+.mlist .mrow.on .sym b { color: var(--ink); }
+.mkts .search kbd { font: 10px var(--font-mono); color: var(--muted); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 1px 5px; }
+
+/* keyboard strip in the ticket */
+.term .order .keys { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 10px 12px; border: 1px dashed var(--line-2); border-radius: var(--r); font: 500 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.term .order .keys span { display: inline-flex; align-items: center; gap: 5px; }
+.term .order .keys kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border: 1px solid var(--line-3); border-bottom-width: 2px; border-radius: 3px; background: var(--well); color: var(--ink); font: 600 10px var(--font-mono); letter-spacing: 0; }
+.term .order .keys kbd.hit { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* tablets: book and tape sit side by side under the chart, ticket below */
+@media (max-width: 1180px) {
+  .term { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto auto auto auto auto; }
+  .mkts { grid-row: 2 / 6; }
+  .term .chart { grid-column: 2; grid-row: 2; }
+  .book { grid-column: 2; grid-row: 3; } .term .book { position: static; top: auto; }
+  .term #tlog { grid-column: 2; grid-row: 5; }
+  .book .head .tabs { display: none; }
+  .book .bkbody { display: grid; grid-template-columns: 1fr 1fr; } .book .bkbody > section { display: block; }
+  .book .bkbody::before { background-size: 50% 100%; }
+  .book .bkbody > section.hidden { display: block; }
+  .book .tape { border-left: 1px solid var(--line); }
+  .book .trows { max-height: 640px; }
+  .term .order { grid-column: 2; grid-row: 4; }
+}
+@media (max-width: 760px) {
+  .book { order: 3; align-self: stretch; flex: none; min-height: auto; } .mkts { order: 4; }
+  .book .head .tabs { display: flex; }
+  .book .bkbody { display: block; } .book .bkbody > section { display: block; } .book .bkbody > section.hidden { display: none; }
+  .book .bkbody > section.hidden { display: none; }
+  .book .tape { border-left: 0; }
+  .book .trows { max-height: 440px; }
+  .term .order .keys { display: none; }
+}
+
+/* ---------- ticker jump: one box on the account bar that finds a market in any group ---------- */
+.acct.panel { overflow: visible; }
+.acct .jump { position: relative; min-width: 240px; gap: 6px; }
+.acct .jump .jumpbox { position: relative; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 9px 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--well); color: var(--muted); transition: border-color .15s; }
+.acct .jump .jumpbox:focus-within { border-color: var(--ink-2); color: var(--ink-2); }
+.acct .jump input { flex: 1; min-width: 0; width: 140px; background: none; border: 0; outline: none; color: var(--ink); font: 500 13px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+.acct .jump input::placeholder { color: var(--muted); text-transform: none; letter-spacing: 0; font: 12px var(--font); }
+.acct .jump kbd { font: 10px var(--font-mono); color: var(--muted); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 1px 5px; }
+.acct .jump .sugg { position: absolute; left: -1px; right: -1px; top: calc(100% + 6px); z-index: 60; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-sm); box-shadow: 0 24px 60px -20px rgba(0,0,0,.9); overflow: hidden; }
+.acct .jump .sugg:empty { display: none; }
+.acct .jump .sugg button { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; width: 100%; padding: 8px 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; font: 500 12.5px var(--font-mono); cursor: pointer; }
+.acct .jump .sugg button:last-child { border-bottom: 0; }
+.acct .jump .sugg button b { font-weight: 500; }
+.acct .jump .sugg button .px { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.acct .jump .sugg button small { font: 500 9.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 1px 5px; }
+.acct .jump .sugg button.jpick, .acct .jump .sugg button:hover { background: var(--well); }
+.acct .jump .sugg .none { padding: 9px 10px; font: 12px var(--font); color: var(--muted); }
+@media (max-width: 1600px) {
+  .acct .ac { min-width: 108px; padding: 12px 16px; }
+  .acct .jump { min-width: 218px; }
+  .acct .prog { min-width: 180px; }
+  .acct .right .v.small { display: none; }
+}
+@media (max-width: 760px) { .acct .jump { width: 100%; } .acct .right .v.small { display: block; } }

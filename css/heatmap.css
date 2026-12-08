@@ -1,0 +1,84 @@
+/* Massif · Heatmap. The quant desk. Every market is a cell, every cell is a colour, and the colours are P&L: green up,
+   red down, grey until the light finds them. The type is Sweep's: Bebas Neue for display, Inter for words, JetBrains
+   Mono for every number. The accent is the green itself. Two-pixel corners, cells everywhere. */
+html.heatmap {
+  --bg: #050605; --bg-2: #090b09; --surface: #0a0c0a; --surface-solid: #0c0e0c; --well: #030403;
+  --ink: #eef3ee; --ink-2: #9fb0a4; --muted: #5f6f64;
+  --line: #141814; --line-2: #1f261f; --line-3: #3a473c;
+  --accent: #37d67a; --accent-2: #8ff0b4; --accent-ink: #04140a; --accent-soft: rgba(55,214,122,.1);
+  --sun: #ffd166; --sun-ink: #1a1200;
+  --up: #37d67a; --down: #ff5a5a;
+  --chart-grid: rgba(55,214,122,.08); --spark-dim: rgba(255,255,255,.14);
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif; --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --num-font: var(--font-mono); --num-weight: 500; --step-ink: var(--accent); --step-stroke: 0;
+  --display-weight: 400; --display-track: .02em; --hero-weight: 400; --hero-track: .02em; --hero-scale: 1.32; --hero-case: uppercase;
+  --r-sm: 2px; --r: 2px; --r-lg: 2px; --pill: 2px; --mark-r: 2px; --av-r: 2px;
+  --btn-h: 44px; --btn-font: 600 12px/1 var(--font-mono); --btn-track: .08em; --btn-case: uppercase;
+  --ease: cubic-bezier(.22, 1, .36, 1); --gutter: clamp(16px, 4vw, 56px); --max: 1180px;
+  --spot: 320px;
+  --band-h: 70vh; --card-gap: 10px; --featured-shadow: 0 0 0 1px var(--accent), 0 30px 80px -40px rgba(55,214,122,.35);
+  --seg-on: var(--accent); --seg-on-ink: var(--accent-ink);
+  --header-h: 60px;
+  color-scheme: dark;
+}
+html.heatmap ::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* the cell: a repeated motif. Section backgrounds carry a faint grid; panel heads carry a strip of cells. */
+html.heatmap .section { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 22px 22px; background-position: center top; }
+html.heatmap .section::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, transparent 30%, var(--bg) 85%); pointer-events: none; }
+html.heatmap .section > .wrap { position: relative; }
+html.heatmap .intro { background: var(--bg); }
+
+/* header */
+html.heatmap .site-header.scrolled { background: rgba(5,6,5,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+html.heatmap .brand .chain { color: var(--accent); border-color: rgba(55,214,122,.35); }
+
+/* type: eyebrows with a cell */
+html.heatmap .eyebrow { color: var(--muted); }
+html.heatmap .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--accent); }
+html.heatmap .eyebrow .n { border-color: var(--line-3); color: var(--ink-2); }
+html.heatmap .reveal em { color: var(--accent); }
+html.heatmap .intro mark { background: var(--accent); color: var(--accent-ink); }
+html.heatmap h1, html.heatmap h2 { font-weight: 400; }
+html.heatmap .hero h1 { line-height: .9; }
+html.heatmap .closing h2 { line-height: .94; }
+html.heatmap .intro h2 { font-family: var(--font); font-weight: 500; font-size: clamp(28px, 3.6vw, 48px); letter-spacing: -.035em; line-height: 1.14; max-width: 26ch; text-transform: none; }
+html.heatmap .brand .word { font-family: var(--font-mono); font-weight: 500; letter-spacing: .02em; }
+html.heatmap .site-header nav a { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+html.heatmap .panel .head h3, html.heatmap .plan .kind h3 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+html.heatmap .step h3, html.heatmap .promise .item b, html.heatmap .quote p { font-weight: 500; }
+html.heatmap .powered b, html.heatmap .builton b { font-family: var(--font); font-weight: 500; letter-spacing: -.01em; text-transform: none; }
+
+/* buttons */
+html.heatmap .btn:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+html.heatmap .btn.primary:hover { background: var(--accent-2); color: var(--accent-ink); }
+html.heatmap .btn.ghost:hover { background: transparent; }
+html.heatmap .tabs button { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+html.heatmap .tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* hero and bands: the heat field */
+html.heatmap .hero, html.heatmap .band, html.heatmap .site-footer { background: #050605; }
+html.heatmap .hero .copy::before, html.heatmap .band .copy::before { content: ""; position: absolute; inset: -70px -90px; background: radial-gradient(ellipse at center, rgba(5,6,5,.94), rgba(5,6,5,.7) 55%, transparent 80%); z-index: -1; }
+html.heatmap .hero .eyebrow, html.heatmap .band .eyebrow { color: var(--accent); }
+html.heatmap .hero .sub, html.heatmap .band p { color: var(--ink-2); }
+
+/* panels: cells in the head rule */
+html.heatmap .panel { border-color: var(--line-2); }
+html.heatmap .panel .head { background: linear-gradient(90deg, var(--accent) 0 2px, transparent 2px) left bottom / 100% 1px no-repeat, var(--surface); }
+html.heatmap .plan { border-color: var(--line-2); }
+html.heatmap .plan::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(90deg, var(--line-3) 0 18px, transparent 18px 22px); }
+html.heatmap .plan.featured::before { background: repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 22px); }
+html.heatmap .strip { border-color: var(--line-2); }
+html.heatmap .strip .stat { position: relative; }
+html.heatmap .stat .value { letter-spacing: -.02em; }
+html.heatmap .step .n { font-size: 52px; }
+html.heatmap .promise .item .ic { color: var(--accent); border-color: var(--line-3); }
+html.heatmap .calc .result { background: linear-gradient(160deg, rgba(55,214,122,.1), transparent 60%), repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 21px, transparent 21px 22px); }
+html.heatmap .faq details[open] summary { color: var(--accent); }
+html.heatmap .board .rank { color: var(--accent); }
+html.heatmap .floor .track .pin { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+html.heatmap .mrow .sym .av { color: #04140a; }
+
+/* footer: the field keeps breathing */
+html.heatmap .closing h2 em { color: var(--accent); }
+html.heatmap .site-footer .inner { background: rgba(5,6,5,.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top-color: var(--line-2); }

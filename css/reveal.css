@@ -1,0 +1,91 @@
+/* Massif · Reveal. The editorial one. The desert is printed in two inks, a warm black and burnt orange, and sits almost
+   invisible in the dark until the cursor brings it up like a print in a developing tray. Fraunces for the headlines (a
+   warm, slightly old-fashioned serif, italic for the second line), Inter for everything you read, JetBrains Mono for the
+   numbers. Generous corners, cream text on near-black, peach as the one accent, film grain over the pictures. */
+html.reveal {
+  --bg: #0b0705; --bg-2: #0e0906; --surface: #140d09; --surface-solid: #140d09; --well: #060302;
+  --ink: #f6ede3; --ink-2: #c9b9ad; --muted: #8a7a6e;
+  --line: rgba(255,200,160,.09); --line-2: rgba(255,200,160,.15); --line-3: rgba(255,200,160,.32);
+  --accent: #ff9a5c; --accent-2: #ffc39e; --accent-ink: #1a0c04; --accent-soft: rgba(255,154,92,.12);
+  --sun: #ffd27a; --sun-ink: #1a1200;
+  --up: #5fd99a; --down: #ff7a7a;
+  --chart-grid: rgba(255,255,255,.07); --spark-dim: rgba(255,255,255,.2);
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: Fraunces, Georgia, serif; --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --num-font: var(--font-display); --num-weight: 500; --step-font: var(--font-display); --step-ink: var(--accent); --step-stroke: 0;
+  --display-weight: 500; --display-track: -.02em; --hero-weight: 500; --hero-track: -.03em; --em-style: italic;
+  --quote-font: var(--font-display); --quote-style: italic; --faq-font: var(--font-display); --eyebrow-font: var(--font);
+  --r-sm: 6px; --r: 12px; --r-lg: 20px; --pill: 999px; --mark-r: 10px; --av-r: 50%;
+  --btn-h: 48px; --btn-font: 600 14px/1 var(--font);
+  --ease: cubic-bezier(.22, 1, .36, 1); --gutter: clamp(16px, 4vw, 56px); --max: 1160px;
+  --spot: 360px; --pic-dim: .16; --ink-1: #140804; --ink-2-col: #e8692c;
+  --band-h: 76vh; --card-gap: 14px; --featured-shadow: 0 40px 80px -40px rgba(255,154,92,.45);
+  --mark-bg: var(--accent); --mark-ink: var(--accent-ink);
+  --header-h: 68px; --header-max: var(--max);
+  color-scheme: dark;
+}
+html.reveal ::selection { background: var(--accent); color: var(--accent-ink); }
+html.reveal .p-hero { --photo: url(../assets/mesa-hero.webp); }
+html.reveal .p-valley { --photo: url(../assets/mesa-valley.webp); } html.reveal .p-valley .ph { background-position: center 55%; }
+html.reveal .p-dunes { --photo: url(../assets/mesa-dunes.webp); } html.reveal .p-dunes .ph { background-position: center 70%; }
+html.reveal .p-night { --photo: url(../assets/mesa-night.webp); } html.reveal .p-night .ph { background-position: center 40%; }
+
+/* header: a floating pill, like a magazine masthead */
+html.reveal .site-header { inset: 14px 0 auto; }
+html.reveal .site-header .bar { border-radius: 999px; padding: 0 10px 0 18px; height: 60px; margin: 0 var(--gutter); max-width: calc(var(--max) - var(--gutter) * 2); border: 1px solid transparent; transition: background .3s, border-color .3s, box-shadow .3s; }
+@media (min-width: 1300px) { html.reveal .site-header .bar { margin: 0 auto; } }
+html.reveal .site-header.scrolled .bar { background: rgba(11,7,5,.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line-2); box-shadow: 0 20px 60px -30px rgba(0,0,0,.8); }
+html.reveal .brand .word { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+html.reveal .brand .mark { background: var(--accent); color: var(--bg); }
+html.reveal .site-header nav a { border-radius: 999px; color: var(--ink-2); }
+html.reveal .site-header .btn { border-radius: 999px; }
+html.reveal .btn { border-radius: 999px; }
+html.reveal .btn.primary { background: #fff; color: var(--bg); }
+html.reveal .btn.primary:hover { background: var(--accent-2); color: var(--accent-ink); }
+html.reveal .btn:hover { border-color: var(--accent); }
+
+/* type */
+html.reveal .eyebrow { font-weight: 600; font-size: 11.5px; letter-spacing: .14em; color: var(--accent); }
+html.reveal .eyebrow .n { border-color: rgba(255,154,92,.4); color: var(--accent); }
+html.reveal .eyebrow .live { color: var(--up); }
+html.reveal .reveal { font-weight: 500; letter-spacing: -.02em; }
+html.reveal .reveal em { color: var(--accent); font-weight: 400; }
+html.reveal .intro h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.8vw, 52px); letter-spacing: -.015em; line-height: 1.12; }
+html.reveal .intro mark { border-radius: 6px; padding: 0 .16em; }
+html.reveal .hero h1, html.reveal .band h2, html.reveal .closing h2 { font-weight: 500; }
+html.reveal .hero h1 { text-shadow: 0 10px 60px rgba(0,0,0,.6); }
+html.reveal .band h2 em, html.reveal .closing h2 em { font-style: italic; }
+html.reveal .hero .eyebrow, html.reveal .band .eyebrow { color: var(--accent-2); }
+html.reveal .hero .sub, html.reveal .band p { color: var(--ink-2); }
+html.reveal .hero .btn:not(.primary), html.reveal .band .btn:not(.primary), html.reveal .closing .btn:not(.primary) { border-color: rgba(255,255,255,.35); }
+
+/* hero and bands: warm black field, the print comes up under the light, grain over everything */
+html.reveal .hero, html.reveal .band, html.reveal .site-footer { background: #070402; }
+html.reveal .hero .ph, html.reveal .band .ph, html.reveal .site-footer .ph { filter: grayscale(1) contrast(1.5) brightness(.8); }
+html.reveal .hero::after, html.reveal .band::after, html.reveal .site-footer::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html.reveal .hero .copy::before, html.reveal .band .copy::before { content: ""; position: absolute; inset: -60px -80px; background: radial-gradient(ellipse at center, rgba(7,4,2,.72), rgba(7,4,2,.35) 55%, transparent 80%); z-index: -1; }
+
+/* panels: raised navy, warm shadow */
+html.reveal .panel, html.reveal .plan, html.reveal .strip { box-shadow: 0 40px 80px -50px rgba(0,0,0,.9); }
+html.reveal .calc .result { background: linear-gradient(160deg, rgba(232,105,44,.14), transparent 60%); }
+html.reveal .panel .head h3 { font-family: var(--font-display); font-weight: 500; font-size: 18px; }
+html.reveal .plan .kind h3 { font-size: 22px; font-weight: 500; }
+html.reveal .plan .price .amt { font-size: 44px; letter-spacing: -.03em; }
+html.reveal .plan.featured { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--accent-2), var(--accent)) border-box; border-color: transparent; }
+html.reveal .plan .ribbon { border-radius: 999px; }
+html.reveal .step .n { font-size: 64px; font-style: italic; font-weight: 400; }
+html.reveal .step h3 { font-size: 24px; }
+html.reveal .promise .item b { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
+html.reveal .promise .item .ic { border-radius: 12px; }
+html.reveal .quote p { font-size: 24px; line-height: 1.35; }
+html.reveal .faq summary { font-weight: 500; font-size: 18px; }
+html.reveal .faq details[open] summary { color: var(--accent-2); }
+html.reveal .stat .value { font-size: clamp(26px, 2.3vw, 32px); }
+html.reveal .calc .result .big { letter-spacing: -.03em; }
+html.reveal .stage .t { font-family: var(--font-display); font-weight: 500; font-size: 19px; }
+html.reveal .seg button[aria-pressed="true"] { background: #fff; color: var(--bg); }
+html.reveal .floor .track .pin { background: var(--accent); }
+
+/* footer: the night print */
+html.reveal .site-footer .inner { background: rgba(7,4,2,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top-color: var(--line-2); }
+html.reveal .site-footer .brand .mark { background: #fff; color: var(--bg); }
+html.reveal .closing p { color: var(--ink-2); }

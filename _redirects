@@ -1,0 +1,3 @@
+/terminal/*  https://app.tradeonbasis.com/:splat  301
+/sweep/*  /:splat  301
+/pool.html  /pool/  301

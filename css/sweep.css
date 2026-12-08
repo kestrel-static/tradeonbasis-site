@@ -1,0 +1,259 @@
+/* Massif · Sweep. The terminal. A wall of markets in the dark and one white light that wanders across it until you take
+   the wheel. No colour but the P&L: everything else is black, graphite, white. Inter for words, JetBrains Mono for
+   every number, every label, every eyebrow. Square corners, hairlines, nothing soft. */
+html.sweep {
+  --bg: #050505; --bg-2: #090909; --surface: #0a0a0a; --surface-solid: #0c0c0c; --well: #000;
+  --ink: #f2f2f2; --ink-2: #a3a3a3; --muted: #666;
+  --line: #171717; --line-2: #262626; --line-3: #4a4a4a;
+  --accent: #ffffff; --accent-2: #d9d9d9; --accent-ink: #050505; --accent-soft: rgba(255,255,255,.07);
+  --sun: #e8e8e8; --sun-ink: #050505;
+  --up: #37d67a; --down: #ff5a5a;
+  --chart-grid: rgba(255,255,255,.06); --spark-dim: rgba(255,255,255,.18);
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif; --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --num-font: var(--font-mono); --num-weight: 500; --step-ink: transparent; --step-stroke: 1px #3a3a3a;
+  --display-weight: 400; --display-track: .02em; --hero-weight: 400; --hero-track: .02em; --hero-scale: 1.32; --hero-case: uppercase;
+  --r-sm: 2px; --r: 3px; --r-lg: 4px; --pill: 4px; --mark-r: 3px; --av-r: 50%;
+  --btn-h: 44px; --btn-font: 500 13px/1 var(--font-mono); --btn-track: .04em;
+  --ease: cubic-bezier(.22, 1, .36, 1); --gutter: clamp(16px, 4vw, 56px); --max: 1180px;
+  --spot: 300px; --beam: rgba(255,255,255,.07);
+  --tile-dim-ink: #262626; --tile-dim-line: #121212; --tile-ink: #cfd3dc; --tile-line: #2a2a2a; --tile-em: #fff;
+  --band-h: 72vh; --card-gap: 14px; --shot-shadow: 0 60px 120px -50px rgba(0,0,0,.9);
+  --header-h: 56px; --hero-bg: #050505;
+  color-scheme: dark;
+}
+html.sweep body { font-size: 15px; position: relative; }
+/* the surface: the terminal's ruled grid runs under the whole page, fixed, so panels slide over it; a major line every
+   four cells; film grain at 4% so the black has a texture; the hero and bands paint over it with their own walls */
+html.sweep body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background:
+  linear-gradient(#0b0b0b 1px, transparent 1px) 0 0 / 100% 36px,
+  linear-gradient(90deg, #0b0b0b 1px, transparent 1px) 0 0 / 36px 100%,
+  linear-gradient(#141414 1px, transparent 1px) 0 0 / 100% 144px,
+  linear-gradient(90deg, #141414 1px, transparent 1px) 0 0 / 144px 100%,
+  #050505; }
+html.sweep body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .045; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html.sweep .section, html.sweep .intro { background: transparent; }
+html.sweep .intro { background: radial-gradient(ellipse 60% 50% at 30% 40%, rgba(5,5,5,.9), transparent); }
+/* crosshairs where each section's hairline meets the content column */
+html.sweep .section::before, html.sweep .section::after { content: "+"; position: absolute; top: -8px; font: 400 14px/1 var(--font-mono); color: #3d3d3d; z-index: 1; }
+html.sweep .section::before { left: max(var(--gutter), calc(50% - var(--max) / 2 + var(--gutter))); transform: translateX(-50%); }
+html.sweep .section::after { right: max(var(--gutter), calc(50% - var(--max) / 2 + var(--gutter))); transform: translateX(50%); }
+html.sweep .section.first::before, html.sweep .section.first::after, html.sweep .band + .section::before, html.sweep .band + .section::after { content: none; }
+/* the hero and bands fade into the grid instead of stopping dead */
+html.sweep .hero::after, html.sweep .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, #050505); z-index: 1; pointer-events: none; }
+html.sweep .band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(#050505, transparent); z-index: 1; pointer-events: none; }
+html.sweep ::selection { background: #fff; color: #000; }
+
+/* header: a thin rule with mono labels */
+html.sweep .site-header { border-bottom: 1px solid transparent; }
+html.sweep .site-header.scrolled { background: rgba(5,5,5,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+html.sweep .brand .mark { background: #fff; color: #050505; }
+html.sweep .brand .word { font-family: var(--font-mono); font-weight: 500; letter-spacing: .02em; }
+html.sweep .site-header nav a { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+html.sweep .site-header nav a:hover { color: #fff; background: transparent; text-decoration: underline; text-underline-offset: 5px; }
+
+/* type: mono eyebrows with a prompt, headlines tight and plain */
+html.sweep .eyebrow { color: var(--muted); }
+html.sweep .eyebrow::before { content: ">"; color: var(--ink-2); }
+html.sweep .eyebrow .n { border: 0; min-width: 0; padding: 0; color: var(--ink-2); }
+html.sweep .reveal em { color: #fff; }
+html.sweep .reveal { font-weight: 500; }
+html.sweep .section-head p { color: var(--ink-2); }
+html.sweep .intro h2 { font-weight: 500; }
+html.sweep .intro mark { background: #fff; color: #050505; border-radius: 2px; padding: 0 .12em; }
+
+/* buttons: filled white or hairline; mono caps */
+html.sweep .btn { text-transform: uppercase; }
+html.sweep .btn:hover { background: #fff; color: #050505; border-color: #fff; }
+html.sweep .btn.primary:hover { background: #fff; }
+html.sweep .btn.ghost:hover { background: transparent; color: #fff; }
+html.sweep .seg button { font-size: 12px; letter-spacing: .04em; }
+html.sweep .tabs button { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* hero and bands: the market wall, lit */
+html.sweep .hero, html.sweep .band, html.sweep .site-footer { background: #050505; }
+html.sweep .hero h1 { text-shadow: 0 0 80px rgba(0,0,0,.9); }
+html.sweep .hero .copy::before, html.sweep .band .copy::before { content: ""; position: absolute; inset: -60px -80px; background: radial-gradient(ellipse at center, rgba(5,5,5,.92), rgba(5,5,5,.6) 55%, transparent 80%); z-index: -1; }
+html.sweep .hero .sub, html.sweep .band p { color: #a3a3a3; }
+html.sweep .band h2 { font-weight: 500; }
+html.sweep .band .eyebrow { color: var(--ink-2); }
+html.sweep .band .eyebrow::before { content: none; }
+
+/* panels and cards: flat black with 1px graphite rules; cards sit flush as one grid */
+html.sweep .panel, html.sweep .plan, html.sweep .strip { border-color: var(--line-2); background: var(--surface); }
+html.sweep .panel .head h3, html.sweep .plan .kind h3 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+html.sweep .panel .head { background: #070707; }
+html.sweep .site-footer .links a { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+html.sweep .stat .label { color: #7a7a7a; }
+html.sweep .plan.featured { border-color: #fff; z-index: 1; }
+html.sweep .plan .ribbon { border-radius: 0; }
+html.sweep .plan .price .amt { font-size: 38px; letter-spacing: -.03em; }
+html.sweep .strip { background: var(--surface); }
+html.sweep .stat .value { font-size: clamp(22px, 2vw, 28px); letter-spacing: -.02em; }
+html.sweep .step .n { color: #fff; -webkit-text-stroke: 0; font-weight: 400; }
+html.sweep .step h3 { font-weight: 500; }
+html.sweep .promise .item .ic { border-radius: 0; color: #fff; }
+html.sweep .promise .item b { font-weight: 500; }
+html.sweep .quote { border-left-color: #fff; }
+html.sweep .quote p { font-weight: 400; }
+html.sweep .calc .result { background: var(--well); border-left: 1px solid var(--line-2); }
+html.sweep .calc .result .big { color: #fff; }
+html.sweep .faq summary { font-weight: 500; }
+html.sweep .faq details[open] summary { color: #fff; }
+html.sweep .chev { border-radius: 0; color: #fff; }
+html.sweep .stage.lit { border-top-color: #fff; }
+html.sweep .board th { color: var(--muted); }
+html.sweep .floor .track .pin { background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.6); }
+html.sweep .toggle input:checked { background: #fff; }
+html.sweep .mrow .sym .av { background: #fff !important; color: #050505; }
+
+/* footer: the wall again, dimmer */
+html.sweep .site-footer .tiles { opacity: .7; }
+html.sweep .closing h2 em { color: #fff; }
+html.sweep .site-footer .fstat { background: linear-gradient(#0a0a0a, #0a0a0a) padding-box, linear-gradient(180deg, #4a4a4a, #222 30%, #161616) border-box; border-color: transparent; }
+html.sweep .site-footer .fcol b, html.sweep .site-footer .fbottom { font-family: var(--font-mono); }
+html.sweep .site-footer .fcol a { font-family: var(--font); font-size: 13.5px; letter-spacing: 0; text-transform: none; }
+html.sweep .site-footer .inner { background: rgba(5,5,5,.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top-color: var(--line-2); }
+html.sweep .site-footer .switch a.on { color: #fff; border-color: #fff; }
+
+/* =====================================================================================================================
+   v3.3 light. The page had one light, the hero's. Now every section has its own: a soft source placed differently each
+   time, panels with a lit top edge and a halo, hairlines that are bright in the middle and gone at the ends, buttons
+   and numerals that glow. And the sections stop repeating one layout: some heads are centred, the steps are cards,
+   the quote is a statement. Still no colour: every light is white. */
+html.sweep .section { overflow-x: clip; }
+html.sweep .section > .wrap { position: relative; }
+html.sweep .section > .wrap::before { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; filter: blur(40px); background: radial-gradient(closest-side, var(--glow, rgba(255,255,255,.085)), transparent); }
+html.sweep #terminal > .wrap::before { left: 50%; top: 120px; width: 1100px; height: 560px; transform: translateX(-50%); --glow: rgba(255,255,255,.17); }
+html.sweep #promise > .wrap::before { left: -220px; top: -80px; width: 820px; height: 520px; --glow: rgba(255,255,255,.11); }
+html.sweep #try > .wrap::before { right: -200px; top: 140px; width: 900px; height: 600px; --glow: rgba(255,255,255,.14); }
+html.sweep #how-it-works > .wrap::before { left: 50%; bottom: -120px; width: 1200px; height: 420px; transform: translateX(-50%); --glow: rgba(255,255,255,.11); }
+html.sweep #pricing > .wrap::before { left: 50%; top: 40px; width: 1000px; height: 520px; transform: translateX(-50%); --glow: rgba(255,255,255,.13); }
+html.sweep #calculator > .wrap::before { right: -160px; top: 160px; width: 760px; height: 520px; --glow: rgba(255,255,255,.16); }
+html.sweep #proof > .wrap::before { left: -160px; top: 60px; width: 900px; height: 560px; --glow: rgba(255,255,255,.13); }
+html.sweep #faq > .wrap::before { left: 50%; top: -60px; width: 900px; height: 400px; transform: translateX(-50%); --glow: rgba(255,255,255,.1); }
+html.sweep .intro { position: relative; isolation: auto; }
+html.sweep .intro::before { content: ""; position: absolute; left: calc(50% - 760px); top: 40px; width: 900px; height: 480px; border-radius: 50%; filter: blur(50px); background: radial-gradient(closest-side, rgba(255,255,255,.16), transparent); z-index: -1; pointer-events: none; }
+
+/* hairlines: lit in the middle, gone at the ends */
+html.sweep .section { border-top: 0; }
+html.sweep .section:not(.first):not(.band + .section)::before { content: ""; left: 0; right: 0; top: 0; height: 1px; transform: none; font: 0/0 a; background: linear-gradient(90deg, transparent, #444 30%, #9a9a9a 50%, #444 70%, transparent); }
+html.sweep .section::after { content: none; }
+html.sweep .section:not(.first):not(.band + .section)::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 220px; transform: none; font: 0/0 a; pointer-events: none; z-index: -1; background: radial-gradient(ellipse 42% 100% at 50% 0%, rgba(255,255,255,.1), transparent); }
+html.sweep .promise, html.sweep .faq, html.sweep .step, html.sweep .stage { border-top-color: transparent; border-image: linear-gradient(90deg, #4a4a4a, #1a1a1a 60%, transparent) 1; }
+html.sweep .faq details { border-bottom-color: #1c1c1c; }
+
+/* panels: a lit top edge, a halo, depth */
+html.sweep .panel, html.sweep .strip, html.sweep .plan { border: 1px solid transparent; background: linear-gradient(#0a0a0a, #0a0a0a) padding-box, linear-gradient(180deg, #4a4a4a, #222 30%, #161616) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 40px 100px -50px rgba(0,0,0,1), 0 0 90px -30px rgba(255,255,255,.14); }
+html.sweep .plan.featured { background: linear-gradient(#0d0d0d, #0a0a0a) padding-box, linear-gradient(180deg, #fff, #666 40%, #2a2a2a) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 40px 100px -40px rgba(0,0,0,1), 0 0 120px -30px rgba(255,255,255,.3); }
+html.sweep .plan .ribbon { box-shadow: 0 0 24px -4px rgba(255,255,255,.7); }
+html.sweep .panel .head { background: linear-gradient(180deg, #0e0e0e, #0a0a0a); }
+html.sweep .laptop .screen { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 80px 160px -60px rgba(0,0,0,1), 0 0 160px -40px rgba(255,255,255,.22); background: linear-gradient(#0d0d0d, #080808); }
+html.sweep .laptop .screen .panel { box-shadow: none; background: #0a0a0a; border: 1px solid #1c1c1c; }
+html.sweep :is(.sim, .term) .chart canvas, html.sweep :is(.sim, .term) .kv > div, html.sweep .calc .result { background: #040404; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+html.sweep .calc .result { border-left: 0; background: radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.08), transparent 55%), #050505; }
+html.sweep .calc .result .big { text-shadow: 0 0 40px rgba(255,255,255,.45); }
+html.sweep .mrow:hover { background: rgba(255,255,255,.025); }
+
+/* light on the things that matter: buttons, numerals, live dots */
+html.sweep .btn.primary, html.sweep .seg button[aria-pressed="true"], html.sweep .tabs button[aria-pressed="true"] { box-shadow: 0 0 28px -6px rgba(255,255,255,.55), inset 0 1px 0 rgba(255,255,255,.6); }
+html.sweep .tabs button[aria-pressed="true"] { background: #fff; color: #050505; }
+html.sweep .btn.primary:hover { box-shadow: 0 0 40px -4px rgba(255,255,255,.75), inset 0 1px 0 rgba(255,255,255,.6); }
+html.sweep .step .n { text-shadow: 0 0 30px rgba(255,255,255,.5); }
+html.sweep .stat .value, html.sweep .plan .price .amt, html.sweep .gauge .big { text-shadow: 0 0 24px rgba(255,255,255,.28); }
+html.sweep .intro mark { box-shadow: 0 0 30px -4px rgba(255,255,255,.6); }
+html.sweep .eyebrow .live::before, html.sweep .stat .label .live { box-shadow: 0 0 10px var(--up), 0 0 22px var(--up); animation: live-pulse 1.8s ease-in-out infinite; }
+html.sweep .stage.lit::before { box-shadow: 0 0 10px #fff, 0 0 24px rgba(255,255,255,.6); }
+html.sweep .floor .track .pin { box-shadow: 0 0 10px #fff, 0 0 24px rgba(255,255,255,.5); }
+html.sweep .reveal em { text-shadow: 0 0 40px rgba(255,255,255,.35); }
+html.sweep .hero h1, html.sweep .band h2, html.sweep .closing h2 { text-shadow: 0 0 80px rgba(255,255,255,.18), 0 0 60px rgba(0,0,0,.9); }
+html.sweep .hero { --beam: rgba(255,255,255,.1); }
+html.sweep .site-header.scrolled { border-image: linear-gradient(90deg, transparent, #333 30%, #555 50%, #333 70%, transparent) 1; }
+
+/* rhythm: the sections stop sharing one layout */
+html.sweep #promise .section-head, html.sweep #faq .section-head, html.sweep #calculator .section-head { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+html.sweep #promise .section-head p, html.sweep #faq .section-head p, html.sweep #calculator .section-head p { max-width: 52ch; }
+html.sweep .promise { border-top: 0; border-image: none; gap: 14px; }
+html.sweep .promise .item { margin: 0; padding: 26px 26px 28px; border: 1px solid transparent; background: linear-gradient(#090909, #070707) padding-box, linear-gradient(180deg, #333, #161616 50%, #111) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+html.sweep .promise .item .ic { background: #fff; color: #050505; border: 0; box-shadow: 0 0 24px -4px rgba(255,255,255,.6); }
+html.sweep .promise .item .viz { border-top-color: #1c1c1c; }
+html.sweep .viz.pay .row .st { border-radius: 0; } html.sweep .viz.floors .pin { background: #fff; box-shadow: 0 0 0 3px #080808, 0 0 14px #fff; }
+html.sweep .facts { gap: 10px; margin-top: 44px; }
+html.sweep .fact { border: 1px solid transparent; border-radius: 0; background: linear-gradient(#090909, #070707) padding-box, linear-gradient(180deg, #2a2a2a, #141414 60%, #0f0f0f) border-box; }
+html.sweep .fact b { font-family: var(--font-display); font-weight: 400; font-size: 44px; letter-spacing: .02em; text-shadow: 0 0 24px rgba(255,255,255,.25); }
+html.sweep .fact > span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #8a8a8a; }
+html.sweep .quote { max-width: none; margin: 72px auto 0; padding: 0; border: 0; text-align: center; }
+html.sweep .quote p { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.03em; line-height: 1.25; max-width: 30ch; margin: 0 auto; text-shadow: 0 0 60px rgba(255,255,255,.2); }
+html.sweep .quote p + p { max-width: 50ch; margin-top: 16px; font-size: 15px; }
+html.sweep .links { justify-content: center; }
+html.sweep .faq { margin: 0 auto; }
+html.sweep .steps { gap: 14px; }
+html.sweep .step { padding: 26px; min-height: 0; border: 1px solid transparent; border-image: none; background: linear-gradient(#090909, #060606) padding-box, linear-gradient(180deg, #3a3a3a, #161616 50%, #101010) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+html.sweep .step .n { font-size: 44px; }
+html.sweep .stages { gap: 14px; }
+html.sweep .stage { padding: 22px 20px 24px; border: 1px solid #1a1a1a; border-image: none; background: #070707; }
+html.sweep .stage::before { left: 20px; top: -4px; }
+html.sweep .stage.lit { border-color: #2a2a2a; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 60px -30px rgba(255,255,255,.3); }
+
+html.sweep .section { padding: 96px 0; }
+html.sweep .band + .section { padding-top: 56px; }
+
+/* =====================================================================================================================
+   v3.4. Montra lockup, the tape, the built-on strip, window chrome on the instruments, borders that light under the
+   cursor, and six type pairings to compare live (the picker at bottom left; ?font=b..f, remembered). */
+html.sweep .powered { margin-top: 10px; padding: 0; border: 0; background: transparent; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a8a8a; }
+html.sweep .powered b { text-transform: none; letter-spacing: -.01em; font-size: 16px; text-shadow: 0 0 20px rgba(151,252,228,.35); }
+html.sweep .powered:hover b { text-shadow: 0 0 24px rgba(151,252,228,.7); }
+html.sweep .powered .hl { filter: drop-shadow(0 0 8px rgba(151,252,228,.5)); }
+html.sweep .tape { background: #070707; border-color: #1c1c1c; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+html.sweep .tape::before, html.sweep .tape::after { content: ""; position: absolute; top: 0; bottom: 0; width: 160px; z-index: 1; pointer-events: none; }
+html.sweep .tape::before { left: 0; background: linear-gradient(90deg, #050505, transparent); } html.sweep .tape::after { right: 0; background: linear-gradient(270deg, #050505, transparent); }
+html.sweep .builton { border-bottom: 0; padding: 40px 0 8px; }
+html.sweep .builton a:hover b { text-shadow: 0 0 20px rgba(255,255,255,.5); }
+html.sweep .builton b { text-shadow: 0 0 16px rgba(255,255,255,.15); }
+
+/* window chrome: the instruments are windows */
+html.sweep .panel.sim, html.sweep .panel.calc, html.sweep .panel[data-win] { position: relative; padding-top: 34px; }
+html.sweep .panel.sim::before, html.sweep .panel.calc::before, html.sweep .panel[data-win]::before { content: attr(data-win); position: absolute; left: 0; right: 0; top: 0; height: 34px; display: flex; align-items: center; padding-left: 64px; font: 500 10.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #6a6a6a; border-bottom: 1px solid #1a1a1a; background: linear-gradient(180deg, #0e0e0e, #0a0a0a) padding-box, radial-gradient(circle 5px at 18px 50%, #ff5f57 4.5px, transparent 5.5px) no-repeat, radial-gradient(circle 5px at 34px 50%, #febc2e 4.5px, transparent 5.5px) no-repeat, radial-gradient(circle 5px at 50px 50%, #28c840 4.5px, transparent 5.5px) no-repeat; background-blend-mode: normal; }
+html.sweep .panel.sim::before, html.sweep .panel[data-win]::before { background: radial-gradient(circle 4.5px at 18px 50%, #ff5f57 4.5px, transparent 5.5px), radial-gradient(circle 4.5px at 34px 50%, #febc2e 4.5px, transparent 5.5px), radial-gradient(circle 4.5px at 50px 50%, #28c840 4.5px, transparent 5.5px), linear-gradient(180deg, #0e0e0e, #0a0a0a); }
+html.sweep .panel.calc::before { background: radial-gradient(circle 4.5px at 18px 50%, #ff5f57 4.5px, transparent 5.5px), radial-gradient(circle 4.5px at 34px 50%, #febc2e 4.5px, transparent 5.5px), radial-gradient(circle 4.5px at 50px 50%, #28c840 4.5px, transparent 5.5px), linear-gradient(180deg, #0e0e0e, #0a0a0a); }
+html.sweep .panel[data-win] .head::before { display: none; }
+html.sweep .panel .head::before { content: ""; width: 44px; height: 10px; flex: none; margin-right: 4px; background: radial-gradient(circle 4.5px at 5px 50%, #ff5f57 4.5px, transparent 5.5px), radial-gradient(circle 4.5px at 21px 50%, #febc2e 4.5px, transparent 5.5px), radial-gradient(circle 4.5px at 37px 50%, #28c840 4.5px, transparent 5.5px); }
+html.sweep .panel .head { justify-content: flex-start; }
+html.sweep .panel .head > :last-child { margin-left: auto; }
+
+/* borders that light under the cursor */
+html.sweep .plan, html.sweep .step, html.sweep .promise .item, html.sweep .stage, html.sweep .strip .stat { position: relative; }
+html.sweep .plan::after, html.sweep .step::after, html.sweep .promise .item::after, html.sweep .stage::after, html.sweep .panel::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1px; opacity: 0; transition: opacity .35s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.75), rgba(255,255,255,.08) 45%, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: 2; }
+html.sweep .plan:hover::after, html.sweep .step:hover::after, html.sweep .promise .item:hover::after, html.sweep .stage:hover::after, html.sweep .panel:hover::after { opacity: 1; }
+html.sweep .panel { position: relative; }
+
+/* v3.6: Bebas Neue display (condensed caps), decode on the headline. Small wordmarks stay Inter. */
+html.sweep .hero h1 { line-height: .9; }
+html.sweep .intro h2 { font-family: var(--font); font-weight: 500; font-size: clamp(28px, 3.6vw, 48px); letter-spacing: -.035em; line-height: 1.14; max-width: 26ch; text-transform: none; }
+html.sweep .intro mark { padding: 0 .1em; }
+html.sweep .reveal { font-size: clamp(42px, 5.6vw, 76px); line-height: .96; letter-spacing: .02em; }
+html.sweep .step h3 { font-size: 28px; letter-spacing: .03em; }
+html.sweep .closing h2 { line-height: .94; }
+html.sweep .powered b, html.sweep .builton b { font-family: var(--font); font-weight: 500; letter-spacing: -.01em; text-transform: none; }
+html.sweep .section-head h2.reveal + p, html.sweep .intro p { margin-top: 4px; }
+
+/* v3.8: no sub-headings over the section titles, tier glow on the account cards */
+html.sweep .section-head .eyebrow { display: none; }
+html.sweep .plan .price .amt { text-shadow: 0 0 30px color-mix(in srgb, var(--tier, #fff) 45%, transparent); }
+html.sweep .plan .kind h3 { color: var(--ink); }
+html.sweep .brand .logo { filter: drop-shadow(0 0 14px rgba(255,255,255,.35)); }
+/* v3.9: card branding */
+html.sweep .plan .cbrand .clogo { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--tier, #fff) 60%, transparent)); }
+html.sweep .plan.featured .wm { opacity: .07; }
+html.sweep .hero h1 .hlogo { filter: drop-shadow(0 0 28px rgba(255,255,255,.45)) drop-shadow(0 0 2px rgba(255,255,255,.6)); }
+/* v4.2: the header gets its own dark band so the wall never fights the nav; the headline keeps its cursor without the decode */
+html.sweep .site-header { background: linear-gradient(180deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.78) 60%, rgba(5,5,5,0) 100%); }
+html.sweep .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(180deg, rgba(5,5,5,.9), rgba(5,5,5,0)); pointer-events: none; z-index: 1; }
+html.sweep .hero h1::after { content: "_"; margin-left: .06em; animation: fx-blink 1s steps(2, end) infinite; color: var(--up, #37d67a); }
+html.sweep .closing h2 .row2 { font-size: .82em; margin-top: .12em; }
+html.sweep .closing h2 .hlogo { filter: drop-shadow(0 0 28px rgba(255,255,255,.45)) drop-shadow(0 0 2px rgba(255,255,255,.6)); }
+html.sweep .builton a:hover b { text-shadow: 0 0 20px rgba(255,255,255,.5); }
+html.sweep .term .panel, html.sweep .docs .panel { box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+html.sweep .phero h1 em, html.sweep .doc h1 { -webkit-text-stroke: 0; }
+html.sweep .tag.Finalized { color: #04210f; }
+html.sweep .laptop .screen.lit { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 80px 160px -60px rgba(0,0,0,1), 0 0 180px -30px rgba(255,255,255,.3); }

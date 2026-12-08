@@ -1,0 +1,76 @@
+/* Basis type lab: headline effects. One per font in js/type.js.
+   Each rule targets the site hero (html[data-fx] .hero h1) and the gallery panel (.t[data-fx] h1). */
+@property --hx { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --hy { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+
+:is(html[data-type] .hero h1, .t h1) { font-variation-settings: var(--display-vs, normal); }
+
+/* glow: lit from inside */
+:is(html[data-fx="glow"] .hero h1, .t[data-fx="glow"] h1) { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,.6), 0 0 36px rgba(255,255,255,.4), 0 0 110px rgba(255,255,255,.3), 0 0 60px rgba(0,0,0,.9); animation: fx-glow 4s ease-in-out infinite alternate; }
+@keyframes fx-glow { to { text-shadow: 0 0 14px rgba(255,255,255,.8), 0 0 50px rgba(255,255,255,.5), 0 0 140px rgba(255,255,255,.4), 0 0 60px rgba(0,0,0,.9); } }
+
+/* shimmer: a light sweeps across the letters */
+:is(html[data-fx="shimmer"] .hero h1, .t[data-fx="shimmer"] h1) { color: transparent; text-shadow: none; background: linear-gradient(100deg, #fff 0%, #fff 36%, #5a5a5a 50%, #fff 64%, #fff 100%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; animation: fx-shimmer 4.5s linear infinite; filter: drop-shadow(0 0 28px rgba(255,255,255,.25)); }
+@keyframes fx-shimmer { from { background-position: 120% 0; } to { background-position: -140% 0; } }
+
+/* outline: hollow glowing stroke, fills on hover */
+:is(html[data-fx="outline"] .hero h1, .t[data-fx="outline"] h1) { color: transparent; -webkit-text-stroke: 1.6px #fff; text-shadow: none; filter: drop-shadow(0 0 22px rgba(255,255,255,.35)); transition: color .5s var(--ease, ease); }
+:is(html[data-fx="outline"] .hero:hover h1, .t[data-fx="outline"]:hover h1) { color: #fff; }
+
+/* extrude: stacked shadows push it off the page */
+:is(html[data-fx="extrude"] .hero h1, .t[data-fx="extrude"] h1) { color: #fff; text-shadow: 1px 1px 0 #c4c4c4, 2px 2px 0 #b0b0b0, 3px 3px 0 #9c9c9c, 4px 4px 0 #888, 5px 5px 0 #747474, 6px 6px 0 #606060, 7px 7px 0 #4c4c4c, 8px 8px 0 #383838, 9px 9px 0 #262626, 18px 22px 40px rgba(0,0,0,.9); }
+
+/* chroma: red and green ghosts jitter like a bad feed */
+:is(html[data-fx="chroma"] .hero h1, .t[data-fx="chroma"] h1) { color: #fff; text-shadow: -3px 0 0 color-mix(in srgb, var(--down, #ff5a5a) 85%, transparent), 3px 0 0 color-mix(in srgb, var(--up, #37d67a) 85%, transparent), 0 0 60px rgba(0,0,0,.9); animation: fx-chroma 3.2s steps(1, end) infinite; }
+@keyframes fx-chroma {
+  0%, 100% { text-shadow: -3px 0 0 color-mix(in srgb, var(--down, #ff5a5a) 85%, transparent), 3px 0 0 color-mix(in srgb, var(--up, #37d67a) 85%, transparent), 0 0 60px rgba(0,0,0,.9); }
+  8% { text-shadow: -6px 1px 0 color-mix(in srgb, var(--down, #ff5a5a) 85%, transparent), 6px -1px 0 color-mix(in srgb, var(--up, #37d67a) 85%, transparent), 0 0 60px rgba(0,0,0,.9); }
+  11% { text-shadow: -2px 0 0 color-mix(in srgb, var(--down, #ff5a5a) 85%, transparent), 2px 0 0 color-mix(in srgb, var(--up, #37d67a) 85%, transparent), 0 0 60px rgba(0,0,0,.9); }
+  54% { text-shadow: -4px -1px 0 color-mix(in srgb, var(--down, #ff5a5a) 85%, transparent), 4px 1px 0 color-mix(in srgb, var(--up, #37d67a) 85%, transparent), 0 0 60px rgba(0,0,0,.9); }
+  57% { text-shadow: -8px 0 0 color-mix(in srgb, var(--down, #ff5a5a) 85%, transparent), 8px 0 0 color-mix(in srgb, var(--up, #37d67a) 85%, transparent), 0 0 60px rgba(0,0,0,.9); }
+  60% { text-shadow: -3px 0 0 color-mix(in srgb, var(--down, #ff5a5a) 85%, transparent), 3px 0 0 color-mix(in srgb, var(--up, #37d67a) 85%, transparent), 0 0 60px rgba(0,0,0,.9); }
+}
+
+/* weight: the font breathes from thin to black (variable fonts) */
+:is(html[data-fx="weight"] .hero h1, .t[data-fx="weight"] h1) { color: #fff; animation: fx-weight 5s ease-in-out infinite alternate; }
+@keyframes fx-weight { from { font-variation-settings: "wght" 250; } to { font-variation-settings: "wght" 900; } }
+
+/* decode: resolves from noise (js), with a caret */
+:is(html[data-fx="decode"] .hero h1, .t[data-fx="decode"] h1) { color: #fff; font-variant-numeric: tabular-nums; }
+:is(html[data-fx="decode"] .hero h1, .t[data-fx="decode"] h1)::after { content: "_"; margin-left: .06em; animation: fx-blink 1s steps(2, end) infinite; color: var(--up, #37d67a); }
+@keyframes fx-blink { to { opacity: 0; } }
+
+/* scan: a dot-matrix board behind scanlines, with flicker */
+:is(html[data-fx="scan"] .hero h1, .t[data-fx="scan"] h1) { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.7), 0 0 40px rgba(255,255,255,.35); -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 3px, rgba(0,0,0,.45) 3px 4px); mask-image: repeating-linear-gradient(180deg, #000 0 3px, rgba(0,0,0,.45) 3px 4px); animation: fx-flicker 4s steps(1, end) infinite; }
+@keyframes fx-flicker { 0%, 100% { opacity: 1; } 31% { opacity: .92; } 33% { opacity: 1; } 71% { opacity: .85; } 72% { opacity: 1; } 73% { opacity: .95; } 74% { opacity: 1; } }
+
+/* wipe: the headline wipes in behind a bright edge */
+:is(html[data-fx="wipe"] .hero h1, .t[data-fx="wipe"] h1) { color: #fff; animation: fx-wipe 1.5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fx-wipe { from { clip-path: inset(0 100% 0 0); text-shadow: 0 0 40px rgba(255,255,255,.9), 0 0 60px rgba(0,0,0,.9); } 60% { text-shadow: 0 0 40px rgba(255,255,255,.9), 0 0 60px rgba(0,0,0,.9); } to { clip-path: inset(0 -2% 0 0); text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 60px rgba(0,0,0,.9); } }
+
+/* blur: blurs into focus and tightens as it lands */
+:is(html[data-fx="blur"] .hero h1, .t[data-fx="blur"] h1) { color: #fff; animation: fx-blur 1.4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fx-blur { from { filter: blur(22px); opacity: 0; letter-spacing: .06em; } to { filter: blur(0); opacity: 1; letter-spacing: var(--hero-track, -.05em); } }
+
+/* pixel: pixel caps on a CRT */
+:is(html[data-fx="pixel"] .hero h1, .t[data-fx="pixel"] h1) { color: #fff; line-height: 1.1; text-shadow: 0 0 8px rgba(255,255,255,.65), 0 0 28px rgba(255,255,255,.3), -2px 0 0 color-mix(in srgb, var(--down, #ff5a5a) 55%, transparent), 2px 0 0 color-mix(in srgb, var(--up, #37d67a) 55%, transparent); -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 2px, rgba(0,0,0,.55) 2px 3px); mask-image: repeating-linear-gradient(180deg, #000 0 2px, rgba(0,0,0,.55) 2px 3px); animation: fx-flicker 3s steps(1, end) infinite; }
+
+/* gradient: white to steel */
+:is(html[data-fx="gradient"] .hero h1, .t[data-fx="gradient"] h1) { color: transparent; text-shadow: none; background: linear-gradient(180deg, #fff 25%, #8a8a8a 70%, #4a4a4a); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 24px 40px rgba(0,0,0,.9)) drop-shadow(0 0 30px rgba(255,255,255,.12)); }
+
+/* track: letter-spacing snaps tight as it lands */
+:is(html[data-fx="track"] .hero h1, .t[data-fx="track"] h1) { color: #fff; animation: fx-track 1.3s cubic-bezier(.2,.8,.2,1) both; text-shadow: 0 0 60px rgba(255,255,255,.25), 0 0 60px rgba(0,0,0,.9); }
+@keyframes fx-track { from { letter-spacing: .32em; opacity: 0; } to { letter-spacing: var(--hero-track, .02em); opacity: 1; } }
+
+/* italic: motion ghosts trail the letters */
+:is(html[data-fx="italic"] .hero h1, .t[data-fx="italic"] h1) { color: #fff; font-style: italic; text-shadow: -.08em 0 0 rgba(255,255,255,.18), -.16em 0 0 rgba(255,255,255,.09), -.24em 0 0 rgba(255,255,255,.04), 0 0 60px rgba(0,0,0,.9); }
+
+/* inset: pressed into the black like a stamp */
+:is(html[data-fx="inset"] .hero h1, .t[data-fx="inset"] h1) { color: #181818; text-shadow: -1px -1px 0 rgba(255,255,255,.55), 1px 1px 0 rgba(0,0,0,1), -2px -2px 12px rgba(255,255,255,.08), 0 0 24px rgba(0,0,0,.6); }
+
+/* spot: the cursor lights the letters it is near; left alone, the light wanders */
+:is(html[data-fx="spot"] .hero h1, .t[data-fx="spot"] h1) { color: transparent; text-shadow: none; background: radial-gradient(ellipse 36% 60% at var(--hx) var(--hy), #fff 0%, #ddd 35%, #5a5a5a 75%, #343434 100%); -webkit-background-clip: text; background-clip: text; animation: fx-spot 7s ease-in-out infinite alternate; filter: drop-shadow(0 0 30px rgba(255,255,255,.14)); }
+:is(html[data-fx="spot"] .hero h1, .t[data-fx="spot"] h1).aim { animation: none; }
+@keyframes fx-spot { 0% { --hx: 12%; --hy: 30%; } 50% { --hx: 70%; --hy: 80%; } 100% { --hx: 90%; --hy: 20%; } }
+
+@media (prefers-reduced-motion: reduce) { :is(html[data-fx] .hero h1, .t[data-fx] h1) { animation: none !important; clip-path: none; filter: none; opacity: 1; } }
