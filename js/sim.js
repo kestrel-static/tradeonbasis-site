@@ -12,7 +12,8 @@
   const signed = (n) => (n >= 0 ? '+' : '') + fmt2(n);
   const fpx = (p) => (window.HL ? HL.fmtPx(p) : p.toFixed(2));
   const ctx = chart.getContext('2d');
-  const START = 25000, TARGET = START * 1.10, TOTAL_FLOOR = START * 0.94, DAILY_FLOOR = START * 0.97;
+  const START = 25000; let TARGET = START * 1.10, TOTAL_FLOOR = START * 0.94, DAILY_FLOOR = START * 0.97;
+  let ov = null, stash = null, engFeed = false; // engine overlay (js/app.js): the server's position on the chart; the ticket and account DOM belong to app.js
   const FEE = 0.00035, SLIP = 0.0002, MARGIN = 0.25, MMR = 0.9; // taker fee, slippage, margin cap, liquidation at 90% of margin lost
   let SPAN = 60000, coin = 'HYPE', tf = '1m', switching = false; const KEEP = 110, PAD = { l: 10, r: 66, t: 14, b: 22 };
   let px = 62.7, candles = [], balance = START, pos = null, fees = 0, lev = 10, ended = false, liveFeed = false;
@@ -23,7 +24,7 @@
   const upnl = () => (pos ? pos.dir * (px - pos.entry) / pos.entry * pos.notional : 0);
   const pnlAt = (p) => (pos ? pos.dir * (p - pos.entry) / pos.entry * pos.notional - pos.notional * FEE : 0);
   const equity = () => balance + upnl();
-  function buttons() { el.long.disabled = el.short.disabled = !!pos || ended; el.close.disabled = !pos || ended; chart.style.touchAction = pos ? 'none' : ''; }
+  function buttons() { if (ov) return; el.long.disabled = el.short.disabled = !!pos || ended; el.close.disabled = !pos || ended; chart.style.touchAction = pos ? 'none' : ''; }
   function resize() { const dpr = Math.min(devicePixelRatio || 1, 2); chart.width = chart.clientWidth * dpr; chart.height = chart.clientHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 
   // ----- tape -----
@@ -114,7 +115,7 @@
   chart.addEventListener('pointerdown', (e) => { const k = near(pt(e).y); if (!k) return; drag = k; chart.setPointerCapture(e.pointerId); e.preventDefault(); });
   chart.addEventListener('pointermove', (e) => { const p = pt(e); if (drag) { setLine(drag, view.V(p.y)); draw(); return; } cross = e.pointerType === 'touch' ? null : p; chart.style.cursor = near(p.y) ? 'ns-resize' : ''; draw(); });
   chart.addEventListener('pointerleave', () => { cross = null; draw(); });
-  const endDrag = () => { if (!drag) return; document.querySelectorAll('#simLv .chips[data-k="' + drag + '"] button').forEach((b) => b.removeAttribute('aria-pressed')); drag = null; posStatus(); };
+  const endDrag = () => { if (!drag) return; if (ov) { drag = null; dispatchEvent(new CustomEvent('basis:drag', { detail: { tp, sl } })); return; } document.querySelectorAll('#simLv .chips[data-k="' + drag + '"] button').forEach((b) => b.removeAttribute('aria-pressed')); drag = null; posStatus(); };
   chart.addEventListener('pointerup', endDrag); chart.addEventListener('pointercancel', endDrag);
 
   // ----- account -----
@@ -133,6 +134,7 @@
     log(why + ' @ ' + fpx(exit) + '  pnl ' + signed(r.pnl)); buttons();
   }
   function update() {
+    if (ov) { el.px.textContent = fpx(px); const c = candles.length ? (px / candles[0].o - 1) * 100 : 0; el.chg.textContent = (c >= 0 ? '+' : '') + c.toFixed(2) + '%'; el.chg.className = c >= 0 ? 'up' : 'down'; draw(); dispatchEvent(new CustomEvent('basis:sim', { detail: Object.assign({}, ov, { px, coin, lev, pos, tp, sl }) })); return; }
     if (pos && !ended) {
       if (tp && pos.dir * (px - tp) >= 0) exitAt(tp, 'TP');
       else if (sl && pos.dir * (px - sl) <= 0) exitAt(sl, 'SL');
@@ -165,13 +167,14 @@
   let autoOpened = false;
   function autoOpen() { if (autoOpened || pos || ended) return; autoOpened = true; open(1); }
   function reset(withLong) {
+    if (ov) return;
     if (!liveFeed) seed();
     balance = START; pos = null; tp = sl = null; fees = 0; ended = false; el.log.innerHTML = ''; el.status.className = 'status';
     el.status.textContent = 'Flat. Live ' + coin.replace(/^xyz:/, '') + ' price, 25% of balance goes in as margin. Long or short when you like the look of it, then drag your TP and SL.'; buttons(); update();
     if (withLong) open(1);
   }
   function open(dir) {
-    if (pos || ended) return;
+    if (pos || ended || ov) return;
     const margin = balance * MARGIN, notional = margin * lev, fee = notional * FEE; fees += fee; balance -= fee;
     const entry = px * (1 + dir * SLIP), liq = entry * (1 - dir * MMR / lev);
     pos = { dir, entry, notional, margin, lev, liq };
@@ -181,7 +184,7 @@
   el.long.addEventListener('click', () => open(1));
   el.short.addEventListener('click', () => open(-1));
   el.close.addEventListener('click', () => {
-    if (!pos || ended) return;
+    if (!pos || ended || ov) return;
     const exit = px * (1 - pos.dir * SLIP), r = flatten(exit);
     el.status.className = 'status ' + (r.pnl >= 0 ? 'win' : 'loss'); el.status.innerHTML = 'Closed at ' + fpx(exit) + ' for <b>' + signed(r.pnl) + '</b> after fees. Equity ' + fmt2(balance) + '.';
     log('CLOSE @ ' + fpx(exit) + '  pnl ' + signed(r.pnl)); buttons(); update();
@@ -190,7 +193,7 @@
   function liqText() { if (liqEl) liqEl.textContent = '-' + (MMR / lev * 100).toFixed(1) + '% from entry at ' + lev + 'x'; }
   document.querySelectorAll('#simSize button').forEach((b) => b.addEventListener('click', () => { lev = Number(b.dataset.size); document.querySelectorAll('#simSize button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); liqText(); draw(); }));
   function applyPct(k) {
-    if (!pos) return; const d = pos.dir, pct = k === 'tp' ? tpPct : slPct;
+    if (!pos || ov) return; const d = pos.dir, pct = k === 'tp' ? tpPct : slPct;
     if (k === 'tp') tp = pct ? pos.entry * (1 + d * pct / 100) : null;
     else { sl = pct ? pos.entry * (1 - d * pct / 100) : null; if (sl) setLine('sl', sl); }
     posStatus(); draw();
@@ -211,21 +214,31 @@
     const mid = (j) => Number(j && (j[coin] != null ? j[coin] : j[coin.split(':').pop()]));
     const poll = () => HL.mids(dex()).then((j) => {
       const m = mid(j); if (!(m > 0)) return;
-      if (liveFeed) { pushPrice(m, Date.now()); update(); return; }
+      if (liveFeed) { if (!engFeed) pushPrice(m, Date.now()); update(); return; }
       if (booting) return; booting = true;
       const want = coin + tf;
       return HL.candles(coin, tf, KEEP).then((ks) => {
         if (want !== coin + tf) { booting = false; return; }
         if (ks && ks.length > 10) candles = ks; else { const r = m / px; candles.forEach((k) => { k.o *= r; k.h *= r; k.l *= r; k.c *= r; }); }
-        liveFeed = true; switching = false; pushPrice(m, Date.now()); update(); autoOpen();
+        liveFeed = true; switching = false; if (!engFeed) pushPrice(m, Date.now()); update(); autoOpen();
       });
     }).catch(() => { booting = false; });
     poll(); setInterval(poll, 2000);
     const reload = () => { liveFeed = false; booting = false; switching = true; poll(); };
     window.BASIS_SIM = {
-      setCoin(sym) { if (!sym || sym === coin) return; if (pos && !ended) el.close.click(); coin = sym; tp = sl = null; autoOpened = true; if (!ended) { el.status.className = 'status'; el.status.textContent = 'Loading ' + coin.replace(/^xyz:/, '') + '…'; } reload(); },
+      setCoin(sym) { if (!sym || sym === coin) return; if (pos && !ended) el.close.click(); coin = sym; tp = sl = null; engFeed = false; autoOpened = true; if (!ended && !ov) { el.status.className = 'status'; el.status.textContent = 'Loading ' + coin.replace(/^xyz:/, '') + '…'; } reload(); },
       setTF(t) { const ms = { '1m': 6e4, '5m': 3e5, '15m': 9e5, '1h': 36e5 }[t]; if (!ms || t === tf) return; tf = t; SPAN = ms; reload(); },
       get coin() { return coin; }, get tf() { return tf; },
+      // engine mode: o = {pos:{dir,entry,notional,margin,lev,liq}|null, tp, sl, balance, floors:[daily,total], target, start, equity, pnl, fees, liq, ended}; null restores the demo
+      overlay(o) {
+        if (o && !ov) stash = { pos, tp, sl, balance, TARGET, TOTAL_FLOOR, DAILY_FLOOR };
+        ov = o; if (!o) engFeed = false;
+        if (o) { pos = o.pos || null; tp = o.tp || null; sl = o.sl || null; balance = o.balance; DAILY_FLOOR = o.floors[0]; TOTAL_FLOOR = o.floors[1]; TARGET = o.target; }
+        else if (stash) { ({ pos, tp, sl, balance, TARGET, TOTAL_FLOOR, DAILY_FLOOR } = stash); stash = null; autoOpened = true; buttons(); update(); }
+        draw();
+      },
+      // engine mode: the engine's mark for the current coin drives the tape; null hands the tape back to the Hyperliquid mid
+      mark(p) { if (!ov) return; if (p > 0) { engFeed = true; pushPrice(p, Date.now()); update(); } else engFeed = false; },
     };
   }
 })();

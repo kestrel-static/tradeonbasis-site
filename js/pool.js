@@ -281,4 +281,28 @@
     $$('#lbTabs button').forEach((b) => b.addEventListener('click', () => { $$('#lbTabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(b.dataset.k); }));
     render('month');
   })();
+  // ---------- v2: the payout queue from GET /api/pool (example rows while the engine is not reachable) ----------
+  (function queue() {
+    const tb = $('#qRows'); if (!tb) return;
+    const API = (() => { let b = window.BASIS_API ? String(window.BASIS_API) : ''; try { const o = new URLSearchParams(location.search).get('api'); if (o && !document.documentElement.dataset.prod && /^https?:\/\/[^/]+$/.test(o)) b = o; } catch (e) {} return b.replace(/\/$/, ''); })(); // dev pages may point at another engine with ?api=
+    const n = (v) => (v == null || v === '' ? null : Number(v));
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const money = (v) => (n(v) == null ? '\u2014' : '$' + Math.round(n(v)).toLocaleString('en-US'));
+    const when = (t) => { if (!t) return '\u2014'; const d = (Number(t) - Date.now()) / 1000; return d <= 0 ? 'ready' : 'in ' + (d >= 86400 ? Math.round(d / 86400) + 'd' : d >= 3600 ? Math.round(d / 3600) + 'h' : Math.max(1, Math.round(d / 60)) + 'm'); };
+    function paint(P, src) {
+      const q = Array.isArray(P.queue) ? P.queue : [], cap = n(P.maxPoolBalance) || 0, bal = n(P.balance);
+      $('#qCap').textContent = cap ? money(cap) : 'no cap yet';
+      $('#qAvail').textContent = money(P.available); $('#qMax').textContent = cap ? money(cap) : 'unlimited';
+      $('#qMaxSub').textContent = cap && bal != null ? Math.round(bal / cap * 100) + '% used \u00b7 ' + money(bal) + ' in the pool' : 'cap while unaudited';
+      $('#qDeferred').textContent = money(P.deferred); $('#qCredit').textContent = money(P.creditLiability);
+      const toTraders = q.reduce((s, r) => s + (n(r.net) != null ? n(r.net) : (n(r.gross) || 0) * 0.8), 0);
+      $('#qCount').textContent = q.length ? q.length + ' waiting \u00b7 ' + money(toTraders) + ' to traders' : 'empty';
+      tb.innerHTML = q.length ? q.map((r, i) => '<tr><td class="pos">' + (r.position || i + 1) + '</td><td class="mono">#' + esc(r.id) + '</td><td class="mono">#' + esc(r.accountId) + '</td><td class="mono">' + money(r.gross) + '</td><td class="mono up">' + money(r.net != null ? r.net : (n(r.gross) || 0) * 0.8) + '</td><td class="when">' + when(r.readyAt) + '</td><td><span class="tag ' + (r.estimated ? 'estimated' : 'firm') + '" title="' + (r.estimated ? 'The pool does not cover everything ahead of this request yet; the time is an estimate' : 'The pool covers this request and everything ahead of it') + '">' + (r.estimated ? 'estimated' : 'covered') + '</span>' + (r.to === 'credit' ? '<span class="tag credit">credit</span>' : '') + '</td></tr>').join('') : '<tr><td class="empty" colspan="7">Nothing waiting. The next request pays as soon as its window closes.</td></tr>';
+      const s = $('#qSrc'); s.textContent = src === 'live' ? 'LIVE FROM THE ENGINE' : 'EXAMPLE DATA \u00b7 ENGINE NOT REACHABLE'; s.className = 'src ' + src;
+    }
+    const example = () => { const t = Date.now(); return { balance: POOL, available: POOL - INSURANCE - 1200, maxPoolBalance: 250000, deferred: 860, creditLiability: 1200, queue: [[9001, 7001, 1840, 2], [9002, 7002, 620, 5], [9003, 7003, 3120, 9], [9004, 7004, 210, 11]].map(([id, accountId, gross, h], i) => ({ id, accountId, gross, net: gross * 0.8, readyAt: t + h * 3600e3, position: i + 1, estimated: i === 3, to: i === 1 ? 'credit' : 'wallet' })) }; };
+    paint(example(), 'example');
+    const load = () => { if (!API) return; fetch(API + '/api/pool').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') paint(j, 'live'); }).catch(() => {}); };
+    load(); setInterval(() => { if (document.visibilityState !== 'hidden') load(); }, 15000);
+  })();
 })();

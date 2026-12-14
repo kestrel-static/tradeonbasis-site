@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="sweep" data-prod="1" data-fx="none" data-type-name="Bebas Neue">
+<html lang="en" data-gate="6094ee2f8cb41be593dca994d485c0b83fa49b8655ddea7aa4a91b2e2ed8d7cf" class="sweep" data-prod="1" data-fx="none" data-type-name="Bebas Neue">
 <head>
+<meta name="robots" content="noindex"><style>html.gated body>:not(.gate){visibility:hidden}</style><script>try{if(localStorage.getItem("basis-beta")===null)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basis — Payout pool</title>
-<meta name="description" content="The Basis payout pool, live on HyperEVM: balance, reserve, queue, contracts and every payout request with its stage and transaction hash.">
+<meta name="description" content="The Basis payout pool, live on Arbitrum: balance, reserve, the payout queue, credit, the cap, contracts and every payout request with its stage and transaction hash.">
 <link rel="canonical" href="https://tradeonbasis.com/pool/">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Basis">
 <meta property="og:url" content="https://tradeonbasis.com/pool/">
 <meta property="og:title" content="Basis — Payout pool">
-<meta property="og:description" content="The Basis payout pool, live on HyperEVM: balance, reserve, queue, contracts and every payout request with its stage and transaction hash.">
+<meta property="og:description" content="The Basis payout pool, live on Arbitrum: balance, reserve, the payout queue, credit, the cap, contracts and every payout request with its stage and transaction hash.">
 <meta property="og:image" content="https://tradeonbasis.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Basis — Payout pool">
-<meta name="twitter:description" content="The Basis payout pool, live on HyperEVM: balance, reserve, queue, contracts and every payout request with its stage and transaction hash.">
+<meta name="twitter:description" content="The Basis payout pool, live on Arbitrum: balance, reserve, the payout queue, credit, the cap, contracts and every payout request with its stage and transaction hash.">
 <meta name="twitter:image" content="https://tradeonbasis.com/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +26,9 @@
 <link rel="stylesheet" href="/css/base.css?v=24">
 <link rel="stylesheet" href="/css/sweep.css?v=25">
 <link rel="stylesheet" href="/css/type-fx.css?v=1">
-<link rel="stylesheet" href="/css/pages.css?v=3">
-<link rel="stylesheet" href="/css/pool.css?v=4">
+<link rel="stylesheet" href="/css/pages.css?v=4">
+<link rel="stylesheet" href="/css/pool.css?v=5">
+<link rel="stylesheet" href="/css/help.css?v=1">
 <link rel="icon" href="/assets/basis-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/basis-mark.svg">
 <script>try{if(sessionStorage.getItem('basis-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
@@ -36,7 +38,7 @@
 <header class="site-header" id="header">
   <div class="bar">
     <a class="brand" href="/" aria-label="Basis home"><svg class="logo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></a>
-    <nav aria-label="Sections"><a href="/#terminal">Markets</a><a href="/#try">Try a trade</a><a href="/#how-it-works">How it works</a><a href="/#pricing">Pricing</a><a href="/pool/" class="on">Pool</a><a href="/docs/">Docs</a><a href="/#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="/#terminal">Markets</a><a href="/#try">Try a trade</a><a href="/#how-it-works">How it works</a><a href="/#pricing">Pricing</a><a href="/pool/" class="on">Pool</a><a href="/docs/">Docs</a><a href="/rules/">Rules</a><a href="/#faq">FAQ</a></nav>
     <div class="right"><a class="btn small ghost" href="/pool/">Pool</a><a class="btn small primary" href="https://app.tradeonbasis.com/">Open the terminal</a><button class="btn menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
 </header>
@@ -45,9 +47,9 @@
   
   <section class="phero" id="pool-top" aria-label="Payout pool">
     <div class="wrap">
-      <div class="eyebrow"><span class="live">Live on HyperEVM</span>Payout pool</div>
+      <div class="eyebrow"><span class="live">Live on Arbitrum</span>Payout pool</div>
       <h1 class="reveal">The pool pays. <em>Anyone can check.</em></h1>
-      <p>Every fee goes in, every payout comes out, and both leave a USDC transfer on HyperEVM. This page is the ledger. <b>Example data until the contracts are deployed.</b></p>
+      <p>Every fee goes in, every payout comes out, and both leave a USDC transfer on Arbitrum. This page is the ledger. <b>Example data until the contracts are deployed.</b></p>
       <div class="strip" aria-label="Pool numbers">
         <div class="stat"><div class="label"><span class="live"></span>Pool balance</div><div class="row"><div class="value num"><span data-count="184320">0</span><small>USDC</small></div><canvas class="spark" aria-hidden="true"></canvas></div><div class="sub up">+2,148 in 24h</div></div>
         <div class="stat"><div class="label">Insurance fund</div><div class="row"><div class="value num"><span data-count="30000">0</span><small>USDC</small></div><canvas class="spark" aria-hidden="true"></canvas></div><div class="sub">never drawn · 16% of pool</div></div>
@@ -62,7 +64,7 @@
       <div class="section-head">
         <div class="eyebrow"><span class="n">01</span>Balance</div>
         <h2 class="reveal">The pool, day by day. <em>In and out.</em></h2>
-        <p>The line is the pool balance at 00:00 UTC. Bars are the day's payouts. Hover any day for the numbers. If the line ever dips under the <b>reserve</b>, new requests queue and traders are paid first from what comes in.</p>
+        <p>The line is the pool balance at 00:00 UTC. Bars are the day's payouts. Hover any day for the numbers. If the line ever dips under the <b>reserve</b>, new requests queue and traders are paid first from what comes in; the <a href="#queue">queue</a> below is the order.</p>
       </div>
       <div class="panel poolchart" data-win="tradeonbasis.com/pool/balance · usdc">
         <div class="head"><h3>Pool balance <span class="eyebrow"><span class="live">Live</span></span></h3><div class="tabs" id="poolRange"><button aria-pressed="true" data-days="30">30d</button><button data-days="90">90d</button><button data-days="365">1y</button></div></div>
@@ -73,10 +75,35 @@
     </div>
   </section>
 
+  <section class="section" id="queue">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">02</span>Queue <span class="live">Live</span></div>
+        <h2 class="reveal">Who gets paid next. <em>In order, never skipped.</em></h2>
+        <p>Requests are paid first come, first served by the time they became ready. The keeper pays each one while the pool can cover at least the trader's 80%; when it cannot, it stops and waits for fees to come in. Nothing jumps the line. A payout taken as <b>credit</b> stays in the pool as a liability until it is spent on an account.</p>
+      </div>
+      <div class="qnotice" id="qNotice"><i>Unaudited</i><span>The contracts are unaudited and the pool is <b>capped at <span id="qCap">—</span></b> until they are. Fees and funding that would push the balance over the cap revert. The cap is raised over time; every change is onchain.</span></div>
+      <div class="qstrip" id="qStrip">
+        <div class="stat"><div class="label">Available to pay</div><div class="value up num" id="qAvail">—</div><div class="sub">balance less insurance, bonds and credit</div></div>
+        <div class="stat"><div class="label">Max pool</div><div class="value num" id="qMax">—</div><div class="sub" id="qMaxSub">cap while unaudited</div></div>
+        <div class="stat"><div class="label">Deferred shares</div><div class="value num" id="qDeferred">—</div><div class="sub">referrer, insurance and team shares waiting their turn</div></div>
+        <div class="stat"><div class="label">Credit liability</div><div class="value num" id="qCredit">—</div><div class="sub">payouts taken as account credit, not yet spent</div></div>
+      </div>
+      <div class="panel board queue" data-win="tradeonbasis.com/pool/queue">
+        <div class="head"><h3>Payout queue</h3><span class="eyebrow" id="qCount">—</span></div>
+        <table>
+          <thead><tr><th>#</th><th>Request</th><th>Account</th><th>Gross</th><th>To trader</th><th>Ready</th><th>Pays</th></tr></thead>
+          <tbody id="qRows"><tr><td class="empty" colspan="7">Loading the queue…</td></tr></tbody>
+        </table>
+        <div class="foot"><span class="src" id="qSrc">—</span><span>FIFO BY READY TIME · TRADER SHARE FIRST · NO SKIPPING</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="flow">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">02</span>Flow of funds</div>
+        <div class="eyebrow"><span class="n">03</span>Flow of funds</div>
         <h2 class="reveal">What a dollar does. <em>Fee in, payout out.</em></h2>
         <p>The split is written into the contracts, not a policy page. Every fee and every payout is routed the same way, and the pool is always paid before the team. The counters tick as example fees and payouts land.</p>
       </div>
@@ -98,7 +125,7 @@
   <section class="section" id="analytics">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">03</span>Analytics</div>
+        <div class="eyebrow"><span class="n">04</span>Analytics</div>
         <h2 class="reveal">Does it pay? <em>How fast, to whom.</em></h2>
         <p>Four views of the same ledger. All of it is derived from the rows below; nothing here is a claim you can't trace to a hash.</p>
       </div>
@@ -130,9 +157,9 @@
   <section class="section" id="ledger">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">04</span>Ledger <span class="live">Live</span></div>
+        <div class="eyebrow"><span class="n">05</span>Ledger <span class="live">Live</span></div>
         <h2 class="reveal">Every request. <em>Every stage. Every hash.</em></h2>
-        <p>A payout moves through four stages: Requested, Verified, Paid, Finalized. Each row carries its ledger root and, once paid, the USDC transaction. Anyone can dispute a request against its root during the 24-hour window, with a bond. Nothing here can be edited after the fact.</p>
+        <p>A payout moves through the stages requested, resolved (after a dispute), paid and finalized. Each row carries its ledger root and, once paid, the USDC transaction. Anyone can dispute a request against its root during the 24-hour window, with a bond. Nothing here can be edited after the fact.</p>
       </div>
       <div class="panel board ledger" data-win="tradeonbasis.com/pool/ledger · 1,284 requests">
         <div class="head"><h3>Payout requests</h3><div class="tabs" id="ledgerTabs"><button aria-pressed="true" data-stage="all">All</button><button data-stage="Requested">Requested</button><button data-stage="Verified">Verified</button><button data-stage="Paid">Paid</button><button data-stage="Finalized">Finalized</button></div></div>
@@ -148,7 +175,7 @@
   <section class="section" id="leaderboard">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">05</span>Leaderboard</div>
+        <div class="eyebrow"><span class="n">06</span>Leaderboard</div>
         <h2 class="reveal">Who's getting paid. <em>This month and for life.</em></h2>
         <p>Ranked by finalized payouts. Handles are the ones traders chose; wallets are one click away. Nobody is removed for being too good.</p>
       </div>
@@ -166,12 +193,12 @@
   <section class="section" id="contracts">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">06</span>Contracts</div>
+        <div class="eyebrow"><span class="n">07</span>Contracts</div>
         <h2 class="reveal">Where the money sits. <em>Five addresses, no custody.</em></h2>
         <p>USDC never touches a person. Fees go to the pool contract, payouts leave it, and the only hand on the treasury is a <b>3-of-4 Safe behind a 48h timelock</b>. Addresses are published here the day they are deployed. Don't trust this page: check the chain.</p>
       </div>
-      <div class="panel board contracts" data-win="tradeonbasis.com/pool/contracts · hyperevm · chain 999">
-        <div class="head"><h3>HyperEVM</h3><span class="eyebrow">Chain ID 999 · USDC (native)</span></div>
+      <div class="panel board contracts" data-win="tradeonbasis.com/pool/contracts · arbitrum one · chain 42161">
+        <div class="head"><h3>Arbitrum One</h3><span class="eyebrow">Chain ID 42161 · USDC (native)</span></div>
         <table>
           <thead><tr><th>Contract</th><th>Does</th><th>Address</th><th>Balance</th><th></th></tr></thead>
           <tbody id="contractRows"></tbody>
@@ -208,12 +235,12 @@
         <a class="powered" href="https://hyperliquid.xyz" target="_blank" rel="noopener"><span>Powered by</span><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><b>Hyperliquid</b></a>
       </div>
       <nav class="fcol" aria-label="Product"><b>Product</b><a href="https://app.tradeonbasis.com/">Terminal</a><a href="/#try">Try a trade</a><a href="/#pricing">Accounts</a><a href="/#calculator">Payout calculator</a><a href="/pool/">Payout pool</a></nav>
-      <nav class="fcol" aria-label="Trust"><b>Trust</b><a href="/docs/">Docs</a><a href="/docs/#loss-limits">Loss limits</a><a href="/docs/#payouts">Payouts</a><a href="/docs/#transparency">Transparency</a><a href="/#faq">Questions</a></nav>
-      <nav class="fcol" aria-label="Community"><b>Community</b><a href="#" rel="noopener">Discord</a><a href="#" rel="noopener">X</a><a href="#">Affiliates</a><a href="#">Brand kit</a></nav>
+      <nav class="fcol" aria-label="Trust"><b>Trust</b><a href="/docs/">Docs</a><a href="/rules/">Rules</a><a href="/docs/#payouts">Payouts</a><a href="/docs/#transparency">Transparency</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/#faq">Questions</a><a href="#help">Help</a></nav>
+      <nav class="fcol" aria-label="Community"><b>Community</b><a href="#help">Help desk</a><a href="#" rel="noopener">Discord</a><a href="#" rel="noopener">X</a><a href="#">Affiliates</a><a href="#">Brand kit</a></nav>
       <div class="fstat">
         <span class="k">Payout pool</span>
         <b class="num"><span data-count="184320">0</span> <small>USDC</small></b>
-        <span class="k"><i class="live">Live</i> on HyperEVM · paid within 24h</span>
+        <span class="k"><i class="live">Live</i> on Arbitrum · paid in queue order</span>
       </div>
     </div>
     <div class="fbottom">
@@ -225,9 +252,12 @@
 <script src="/js/hl.js?v=10"></script>
 <script src="/js/montra.js?v=2"></script>
 <script src="/js/core.js?v=13"></script>
-<script src="/js/sim.js?v=5"></script>
+<script src="/js/sim.js?v=7"></script>
 <script src="/js/type.js?v=4"></script>
 <script src="/js/fx.js?v=15"></script>
-<script src="/js/pool.js?v=5"></script>
+<script>window.BASIS_API='https://api.tradeonbasis.com'</script>
+<script src="/js/pool.js?v=6"></script>
+<script src="/js/help.js?v=1"></script>
+<link rel="stylesheet" href="/css/gate.css?v=1"><script src="/js/gate.js?v=1"></script>
 </body>
 </html>

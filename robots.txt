@@ -1,3 +1,2 @@
 User-agent: *
-Allow: /
-Sitemap: https://tradeonbasis.com/sitemap.xml
+Disallow: /

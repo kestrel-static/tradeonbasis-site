@@ -197,3 +197,17 @@
   .dnav .grp b { grid-column: 1 / -1; }
   .dnav .grp a { font-size: 13px; padding: 5px 8px; }
 }
+
+/* ---------- rules, terms and privacy (the docs layout, a few extra parts) ---------- */
+.rdl { display: grid; margin: 14px 0 18px; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; }
+.rdl:empty { display: none; }
+.rdl > div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 11px 14px; border-top: 1px solid var(--line); background: var(--surface); }
+.rdl > div:first-child { border-top: 0; }
+.rdl dt { font: 500 10.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.rdl dd { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.rpro li { position: relative; padding-right: 110px; }
+.rpro li code { position: absolute; right: 0; top: 3px; font-size: 10px; color: var(--muted); }
+.rsrc { font: 500 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-left: 10px; }
+.rsrc.live { color: var(--up); }
+.doc .callout.draft { border-left-color: var(--sun); }
+@media (max-width: 760px) { .rdl > div { grid-template-columns: 1fr; gap: 4px; } .rpro li { padding-right: 0; } .rpro li code { position: static; display: inline-block; margin-left: 6px; } }

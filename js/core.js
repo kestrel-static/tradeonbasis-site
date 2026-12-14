@@ -240,7 +240,7 @@
     const names = ['peonymaxi', '0xvalley', 'snipeless', 'kntq_andy', 'longcat', 'driftwood', 'reefrat', 'mooncat_io', 'hypeleon', 'saltwater'];
     const plans = ['25K Open', '10K Instant', '50K Pro', '5K Swift', '25K Pro', '10K Open'];
     const hex = () => '0x' + Math.random().toString(16).slice(2, 6) + '…' + Math.random().toString(16).slice(2, 6);
-    function item(ago) { const amt = 40 + Math.round(Math.random() * Math.random() * 2400); return '<div class="row"><div><b>' + names[Math.floor(Math.random() * names.length)] + '</b> · ' + plans[Math.floor(Math.random() * plans.length)] + '<small>' + hex() + ' · HyperEVM · ' + ago + '</small></div><div class="amt">+' + amt.toLocaleString('en-US') + '<small> USDC</small></div></div>'; }
+    function item(ago) { const amt = 40 + Math.round(Math.random() * Math.random() * 2400); return '<div class="row"><div><b>' + names[Math.floor(Math.random() * names.length)] + '</b> · ' + plans[Math.floor(Math.random() * plans.length)] + '<small>' + hex() + ' · Arbitrum · ' + ago + '</small></div><div class="amt">+' + amt.toLocaleString('en-US') + '<small> USDC</small></div></div>'; }
     f.innerHTML = ['2m ago', '9m ago', '27m ago', '1h ago', '3h ago'].map(item).join('');
     if (!reduce) setInterval(() => { f.insertAdjacentHTML('afterbegin', item('just now')); while (f.children.length > 5) f.lastChild.remove(); }, 5200);
   })();

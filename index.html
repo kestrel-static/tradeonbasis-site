@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" class="sweep" data-prod="1" data-fx="none" data-type-name="Bebas Neue">
+<html lang="en" data-gate="6094ee2f8cb41be593dca994d485c0b83fa49b8655ddea7aa4a91b2e2ed8d7cf" class="sweep" data-prod="1" data-fx="none" data-type-name="Bebas Neue">
 <head>
+<meta name="robots" content="noindex"><style>html.gated body>:not(.gate){visibility:hidden}</style><script>try{if(localStorage.getItem("basis-beta")===null)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basis — the terminal</title>
@@ -25,6 +26,7 @@
 <link rel="stylesheet" href="/css/base.css?v=24">
 <link rel="stylesheet" href="/css/sweep.css?v=25">
 <link rel="stylesheet" href="/css/type-fx.css?v=1">
+<link rel="stylesheet" href="/css/help.css?v=1">
 <link rel="icon" href="/assets/basis-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/basis-mark.svg">
 <script>try{if(sessionStorage.getItem('basis-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
@@ -34,7 +36,7 @@
 <header class="site-header" id="header">
   <div class="bar">
     <a class="brand" href="#top" aria-label="Basis home"><svg class="logo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></a>
-    <nav aria-label="Sections"><a href="#terminal">Markets</a><a href="#try">Try a trade</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="/pool/">Pool</a><a href="/docs/">Docs</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="#terminal">Markets</a><a href="#try">Try a trade</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="/pool/">Pool</a><a href="/docs/">Docs</a><a href="/rules/">Rules</a><a href="#faq">FAQ</a></nav>
     <div class="right"><a class="btn small ghost" href="/pool/">Pool</a><a class="btn small primary" href="https://app.tradeonbasis.com/">Open the terminal</a><button class="btn menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
 </header>
@@ -70,7 +72,8 @@
     <div class="wrap">
       <span class="lbl">Built on</span>
       <a href="https://montramarkets.xyz" target="_blank" rel="noopener"><svg class="montra" viewBox="0 0 450 342" aria-hidden="true"><path d="M259.159 89.329L354.471 0.00139487L449.783 0.00490694V157.868L304.024 157.866L449.783 273.104V341.64H331.06L259.159 217.222V341.64H190.623V217.222L118.726 341.604L0.00271331 341.64V273.104L145.755 157.866H0L0.00271331 0.00212551L95.3128 0L190.623 89.329V0.0181332H259.159V89.329Z" fill="currentColor"/></svg><b>montra</b><small>Elysium L2</small></a>
-      <a href="https://hyperliquid.xyz" target="_blank" rel="noopener" class="hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><b>Hyperliquid</b><small>perps + payouts</small></a>
+      <a href="https://hyperliquid.xyz" target="_blank" rel="noopener" class="hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><b>Hyperliquid</b><small>perps + prices</small></a>
+      <a href="https://arbitrum.io" target="_blank" rel="noopener"><svg class="arb" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5" opacity=".55"/></svg><b>Arbitrum</b><small>pool + payouts</small></a>
       <a href="https://uniswap.org" target="_blank" rel="noopener"><img src="/assets/brand/uniswap.svg" alt="" width="22" height="24"><b>Uniswap</b><small>v4 pools</small></a>
       <a href="https://www.circle.com/usdc" target="_blank" rel="noopener"><img src="/assets/brand/usdc.svg" alt="" width="22" height="22"><b>USDC</b><small>payouts</small></a>
     </div>
@@ -116,8 +119,8 @@
           <div class="viz pay" id="vizPay" aria-hidden="true"><div class="hd"><span>Payout queue</span><span class="live">live</span></div><div class="rows"></div></div></div>
         <div class="item"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18h16M4 12h10M4 6h16"/></svg></span><div><b>Just two loss limits to manage.</b><span>3% daily, 3 to 6% total. That is the whole rulebook. No minimum days, no consistency score, no mandatory stop loss, no time limit.</span></div>
           <div class="viz floors" id="vizFloors" aria-hidden="true"><div class="hd"><span>Equity vs floors</span><span class="eq">+0.0%</span></div><div class="track"><i class="zone bad"></i><i class="zone warn"></i><i class="mk total" style="--x:0%"><b>total −6%</b></i><i class="mk daily" style="--x:30%"><b>daily −3%</b></i><i class="mk zero" style="--x:60%"><b>0</b></i><i class="mk target" style="--x:100%"><b>target +10%</b></i><i class="pin" style="--x:60%"></i></div></div></div>
-        <div class="item"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12c3-5 6-5 9 0s6 5 9 0"/><path d="M3 18c3-5 6-5 9 0s6 5 9 0" opacity=".5"/></svg></span><div><b>The pool is onchain. So are the receipts.</b><span>Your fee is split into the payout pool by contract. Every payout is a USDC transfer you can check on HyperEVM, not a screenshot.</span></div>
-          <div class="viz chain" id="vizChain" aria-hidden="true"><div class="hd"><span>HyperEVM</span><span class="blk">block <b>18,204,311</b></span></div><div class="lines"></div></div></div>
+        <div class="item"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12c3-5 6-5 9 0s6 5 9 0"/><path d="M3 18c3-5 6-5 9 0s6 5 9 0" opacity=".5"/></svg></span><div><b>The pool is onchain. So are the receipts.</b><span>Your fee is split into the payout pool by contract. Every payout is a USDC transfer you can check on Arbitrum, not a screenshot.</span></div>
+          <div class="viz chain" id="vizChain" aria-hidden="true"><div class="hd"><span>Arbitrum</span><span class="blk">block <b>318,204,311</b></span></div><div class="lines"></div></div></div>
       </div>
       <div class="quote">
         <p>Instead of punishing great traders, we put them on a live leaderboard, post every payout onchain, and let anyone dispute a request before it pays.</p>
@@ -324,14 +327,14 @@
   <!-- 06 PROOF -->
   <section class="band spot sweep" aria-label="Proof">
     <div class="tiles dim mk"></div><div class="tiles lit mk"></div><div class="beam"></div>
-    <div class="copy"><div class="eyebrow"><span class="n">07</span>Proof</div><h2>Proof, not<br>promises.</h2><p>Every payout is a USDC transfer on HyperEVM. The pool balance, the queue and the leaderboard are public, and anyone can dispute a request before it pays.</p></div>
+    <div class="copy"><div class="eyebrow"><span class="n">07</span>Proof</div><h2>Proof, not<br>promises.</h2><p>Every payout is a USDC transfer on Arbitrum. The pool balance, the queue and the leaderboard are public, and anyone can dispute a request before it pays.</p></div>
   </section>
   <section class="section" id="proof">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow"><span class="n">07</span>Public proof <span class="live">Live</span></div>
         <h2 class="reveal">See who's getting paid. <em>Then check the chain.</em></h2>
-        <p>Ranked by lifetime payouts, open to anyone. Want receipts? <b>Every payout is a USDC transfer on HyperEVM</b>, with the request, the ledger root and the tx hash on the pool page.</p>
+        <p>Ranked by lifetime payouts, open to anyone. Want receipts? <b>Every payout is a USDC transfer on Arbitrum</b>, with the request, the ledger root and the tx hash on the pool page.</p>
       </div>
       <div class="proof">
         <div class="panel board">
@@ -373,7 +376,7 @@
         <div class="stage"><span class="n">STAGE 1</span><div class="t">Requested</div><div class="d">You submit. The risk engine re-checks every rule and posts your ledger hash onchain.</div></div>
         <div class="stage"><span class="n">STAGE 2</span><div class="t">Verified</div><div class="d">A 24-hour window. Anyone can dispute a request against the posted ledger root, with a bond.</div></div>
         <div class="stage"><span class="n">STAGE 3</span><div class="t">Paid</div><div class="d">The pool contract sends USDC. The transfer hash is recorded on the request.</div></div>
-        <div class="stage"><span class="n">STAGE 4</span><div class="t">Finalized</div><div class="d">Receipt confirmed on HyperEVM. The request becomes a permanent public record.</div></div>
+        <div class="stage"><span class="n">STAGE 4</span><div class="t">Finalized</div><div class="d">Receipt confirmed on Arbitrum. The request becomes a permanent public record.</div></div>
       </div>
     </div>
   </section>
@@ -392,7 +395,7 @@
         <details><summary>What can I actually trade? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body"><b>Every perp on Hyperliquid</b>, long or short, up to 20x, plus every Montra launch 30 minutes past launch with at least $25,000 of liquidity and the tokenized stock pairs. Margin is capped at 25% of balance per market. Simulated fills, real prices, real funding, and liquidation at the exchange's maintenance margin.</div></details>
         <details><summary>Are the fills real? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body"><b>Yes, the pricing is.</b> Perp orders fill against the live Hyperliquid book at taker fees, launches against the live Uniswap v4 reserves including the pool fee and price impact. The order is never sent to the exchange, so your trade never moves the market.</div></details>
         <details><summary>Can I hold positions overnight? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body"><b>Yes.</b> Hold overnight, over weekends, over holidays. Crypto trades 24/7, and so does your account.</div></details>
-        <details><summary>How do payouts work? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body"><b>On demand.</b> $25 minimum gross profit. USDC on HyperEVM, sent by the pool contract to your wallet after a 24-hour public challenge window. Instant accounts wait five days after the first trade and pay up to 5% of size per request. Every payout resets the balance to initial size.</div></details>
+        <details><summary>How do payouts work? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body"><b>On demand.</b> $25 minimum gross profit. USDC on Arbitrum, sent by the pool contract to your wallet after a 24-hour public challenge window, in queue order as the pool allows. Instant accounts wait five days after the first trade and pay up to 5% of size per request. Every payout resets the balance to initial size.</div></details>
         <details><summary>How quickly can I get funded? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body"><b>In one trade, if you are good enough.</b> The evaluation is one step with no minimum trading days, so the account upgrades the moment you hit the target, even with positions still open. Or skip it entirely with Instant.</div></details>
         <details><summary>Do I need to deposit my own capital? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body"><b>No.</b> The one-time fee is your only cost and your maximum loss. Once funded you trade simulated capital, and the payout pool pays you real USDC.</div></details>
         <details><summary>What happens if I hit a loss limit? <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="body">All open positions are closed and the account is forfeited. There are no further charges and nothing to pay back. To trade again, you buy a new evaluation. There is no reset option.</div></details>
@@ -424,12 +427,12 @@
         <a class="powered" href="https://hyperliquid.xyz" target="_blank" rel="noopener"><span>Powered by</span><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><b>Hyperliquid</b></a>
       </div>
       <nav class="fcol" aria-label="Product"><b>Product</b><a href="https://app.tradeonbasis.com/">Terminal</a><a href="#try">Try a trade</a><a href="#pricing">Accounts</a><a href="#calculator">Payout calculator</a><a href="/pool/">Payout pool</a></nav>
-      <nav class="fcol" aria-label="Trust"><b>Trust</b><a href="/docs/">Docs</a><a href="/docs/#loss-limits">Loss limits</a><a href="/docs/#payouts">Payouts</a><a href="/docs/#transparency">Transparency</a><a href="#faq">Questions</a></nav>
-      <nav class="fcol" aria-label="Community"><b>Community</b><a href="#" rel="noopener">Discord</a><a href="#" rel="noopener">X</a><a href="#">Affiliates</a><a href="#">Brand kit</a></nav>
+      <nav class="fcol" aria-label="Trust"><b>Trust</b><a href="/docs/">Docs</a><a href="/rules/">Rules</a><a href="/docs/#payouts">Payouts</a><a href="/docs/#transparency">Transparency</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="#faq">Questions</a><a href="#help">Help</a></nav>
+      <nav class="fcol" aria-label="Community"><b>Community</b><a href="#help">Help desk</a><a href="#" rel="noopener">Discord</a><a href="#" rel="noopener">X</a><a href="#">Affiliates</a><a href="#">Brand kit</a></nav>
       <div class="fstat">
         <span class="k">Payout pool</span>
         <b class="num"><span data-count="184320">0</span> <small>USDC</small></b>
-        <span class="k"><i class="live">Live</i> on HyperEVM · paid within 24h</span>
+        <span class="k"><i class="live">Live</i> on Arbitrum · paid in queue order</span>
       </div>
     </div>
     <div class="fbottom">
@@ -441,8 +444,10 @@
 <script src="/js/hl.js?v=10"></script>
 <script src="/js/montra.js?v=2"></script>
 <script src="/js/core.js?v=13"></script>
-<script src="/js/sim.js?v=5"></script>
+<script src="/js/sim.js?v=7"></script>
 <script src="/js/type.js?v=4"></script>
 <script src="/js/fx.js?v=15"></script>
+<script src="/js/help.js?v=1"></script>
+<link rel="stylesheet" href="/css/gate.css?v=1"><script src="/js/gate.js?v=1"></script>
 </body>
 </html>

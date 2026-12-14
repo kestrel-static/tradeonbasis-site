@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="sweep" data-prod="1" data-fx="none" data-type-name="Bebas Neue">
+<html lang="en" data-gate="6094ee2f8cb41be593dca994d485c0b83fa49b8655ddea7aa4a91b2e2ed8d7cf" class="sweep" data-prod="1" data-fx="none" data-type-name="Bebas Neue">
 <head>
+<meta name="robots" content="noindex"><style>html.gated body>:not(.gate){visibility:hidden}</style><script>try{if(localStorage.getItem("basis-beta")===null)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Basis — Docs</title>
-<meta name="description" content="Everything about trading on Basis: account plans, loss limits, markets, orders, margin, payouts and how to verify the pool onchain.">
+<title>Basis — Manual</title>
+<meta name="description" content="The Basis manual, in fourteen short chapters: the loop from sign-in to USDC, accounts, the two risk lines, execution, fair play, getting paid, the pool, the hourly audit trail with a checker that runs in your browser, the token tax, identity without KYC, the build log, the API and the questions people ask.">
 <link rel="canonical" href="https://tradeonbasis.com/docs/">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Basis">
 <meta property="og:url" content="https://tradeonbasis.com/docs/">
-<meta property="og:title" content="Basis — Docs">
-<meta property="og:description" content="Everything about trading on Basis: account plans, loss limits, markets, orders, margin, payouts and how to verify the pool onchain.">
+<meta property="og:title" content="Basis — Manual">
+<meta property="og:description" content="The Basis manual, in fourteen short chapters: the loop from sign-in to USDC, accounts, the two risk lines, execution, fair play, getting paid, the pool, the hourly audit trail with a checker that runs in your browser, the token tax, identity without KYC, the build log, the API and the questions people ask.">
 <meta property="og:image" content="https://tradeonbasis.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Basis — Docs">
-<meta name="twitter:description" content="Everything about trading on Basis: account plans, loss limits, markets, orders, margin, payouts and how to verify the pool onchain.">
+<meta name="twitter:title" content="Basis — Manual">
+<meta name="twitter:description" content="The Basis manual, in fourteen short chapters: the loop from sign-in to USDC, accounts, the two risk lines, execution, fair play, getting paid, the pool, the hourly audit trail with a checker that runs in your browser, the token tax, identity without KYC, the build log, the API and the questions people ask.">
 <meta name="twitter:image" content="https://tradeonbasis.com/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +26,9 @@
 <link rel="stylesheet" href="/css/base.css?v=24">
 <link rel="stylesheet" href="/css/sweep.css?v=25">
 <link rel="stylesheet" href="/css/type-fx.css?v=1">
-<link rel="stylesheet" href="/css/pages.css?v=3">
-<link rel="stylesheet" href="/css/docs.css?v=2">
+<link rel="stylesheet" href="/css/pages.css?v=4">
+<link rel="stylesheet" href="/css/docs.css?v=4">
+<link rel="stylesheet" href="/css/help.css?v=1">
 <link rel="icon" href="/assets/basis-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/basis-mark.svg">
 <script>try{if(sessionStorage.getItem('basis-splash'))document.documentElement.classList.add('nosplash')}catch(e){}</script>
@@ -36,312 +38,341 @@
 <header class="site-header" id="header">
   <div class="bar">
     <a class="brand" href="/" aria-label="Basis home"><svg class="logo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></a>
-    <nav aria-label="Sections"><a href="/#terminal">Markets</a><a href="/#try">Try a trade</a><a href="/#how-it-works">How it works</a><a href="/#pricing">Pricing</a><a href="/pool/">Pool</a><a href="/docs/" class="on">Docs</a><a href="/#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="/#terminal">Markets</a><a href="/#try">Try a trade</a><a href="/#how-it-works">How it works</a><a href="/#pricing">Pricing</a><a href="/pool/">Pool</a><a href="/docs/" class="on">Docs</a><a href="/rules/">Rules</a><a href="/#faq">FAQ</a></nav>
     <div class="right"><a class="btn small ghost" href="/pool/">Pool</a><a class="btn small primary" href="https://app.tradeonbasis.com/">Open the terminal</a><button class="btn menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
 </header>
 <main id="top">
   
   
-  <div class="docs" id="docs">
+  <div class="docs dx dm" id="docs" data-docs="v3">
     <aside class="dnav" id="dnav">
-      <a class="dhead" href="/"><svg class="blogo" viewBox="0 -0.8 33.05 7.8" height="18" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><span class="tag">Docs</span><small>v1 · Dec 2026</small></a>
-      <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="docSearch" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
-      <div class="grp"><b>Start here</b><a href="#welcome">Welcome to Basis</a><a href="#getting-started">Getting started</a><a href="#glossary">Glossary</a></div>
-      <div class="grp"><b>Accounts</b><a href="#plans">Account plans</a><a href="#instant">Instant</a><a href="#one-step">1-Step Open, Pro, Swift</a><a href="#loss-limits">Loss limits</a><a href="#prohibited">Prohibited behaviour</a></div>
-      <div class="grp"><b>Trading</b><a href="#markets">Markets</a><a href="#orders">Orders</a><a href="#margin">Margin &amp; liquidation</a><a href="#funding">Funding</a><a href="#terminal">The terminal</a></div>
-      <div class="grp"><b>Payouts</b><a href="#payouts">Payout requests</a><a href="#checkout">USDC checkout</a><a href="#transparency">Transparency</a></div>
-      <div class="grp"><b>Community</b><a href="#referrals">Referrals</a><a href="#points">Basis points</a><a href="#support">Support</a></div>
+      <a class="dhead" href="/"><svg class="blogo" viewBox="0 -0.8 33.05 7.8" height="18" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><span class="tag">Manual</span><small>rev 3</small></a>
+      <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="docSearch" type="search" placeholder="Find a word" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+      <label class="dxjump"><span>Chapter</span><select id="docJump" aria-label="Jump to a chapter"></select></label>
+      <nav class="chapters grp" id="chapters" aria-label="Chapters">
+        <a href="#start"><i>00</i>Read me first</a>
+        <a href="#loop"><i>01</i>The loop</a>
+        <a href="#accounts"><i>02</i>Accounts</a>
+        <a href="#lines"><i>03</i>Risk lines</a>
+        <a href="#execution"><i>04</i>Execution</a>
+        <a href="#fairplay"><i>05</i>Fair play</a>
+        <a href="#payouts"><i>06</i>Getting paid</a>
+        <a href="#pool"><i>07</i>The pool</a>
+        <a href="#ledger"><i>08</i>Audit trail</a>
+        <a href="#token"><i>09</i>The token</a>
+        <a href="#identity"><i>10</i>Identity</a>
+        <a href="#buildlog"><i>11</i>Build log</a>
+        <a href="#api"><i>12</i>API</a>
+        <a href="#questions"><i>13</i>Questions</a>
+        <span class="rail" aria-hidden="true"><b id="railFill"></b></span>
+      </nav>
+      <div class="dprog" id="dprog" aria-hidden="true"><span>read</span><b id="dprogPct">0%</b></div>
+      <div class="dalso"><a href="/rules/">Rules sheet</a><a href="/pool/">Pool page</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div>
     </aside>
 
     <article class="darticle" id="darticle">
-      <section class="doc" id="welcome" data-group="Start here">
-        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Start here</div>
-        <h1 data-title="Welcome to Basis">Welcome to <span class="gl"><svg class="hlogo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g1" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g2" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></span></h1>
-        <p class="lead">Basis is a decentralized prop firm. You trade a simulated account priced off the live Hyperliquid book and the live Montra pools, keep 80% of what you make, and get paid in USDC from a pool anyone can audit on HyperEVM.</p>
-        <h2 id="welcome-built">Built on</h2>
-        <div class="dbrands"><a href="https://hyperliquid.xyz" target="_blank" rel="noopener" class="hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><span><b>Hyperliquid</b><small>perps · spot · payouts</small></span></a><a href="https://montramarkets.xyz" target="_blank" rel="noopener"><svg class="montra" viewBox="0 0 450 342" aria-hidden="true"><path d="M259.159 89.329L354.471 0.00139487L449.783 0.00490694V157.868L304.024 157.866L449.783 273.104V341.64H331.06L259.159 217.222V341.64H190.623V217.222L118.726 341.604L0.00271331 341.64V273.104L145.755 157.866H0L0.00271331 0.00212551L95.3128 0L190.623 89.329V0.0181332H259.159V89.329Z" fill="currentColor"/></svg><span><b>Montra</b><small>launches on Elysium</small></span></a><a href="https://uniswap.org" target="_blank" rel="noopener"><img src="/assets/brand/uniswap.svg" alt="" width="20" height="22"><span><b>Uniswap</b><small>v4 pools</small></span></a><a href="https://www.circle.com/usdc" target="_blank" rel="noopener"><img src="/assets/brand/usdc.svg" alt="" width="20" height="20"><span><b>USDC</b><small>every payout</small></span></a></div>
-        <h2 id="welcome-how">How it fits together</h2>
+      <div class="dxstatus" id="dxStatus" aria-live="polite">
+        <span class="st"><i class="dot" id="stDot"></i><b>engine</b><small id="stEngine">checking</small></span>
+        <span class="st"><b>feed</b><small id="stFeed">static copy</small></span>
+        <span class="st"><b>chain</b><small id="stChain">Arbitrum One &middot; 42161</small></span>
+        <span class="st"><b>rules</b><small id="stRules">v2.0.0</small></span>
+        <span class="st"><b>root</b><small id="stRoot">hourly</small></span>
+      </div>
+
+      <!-- 00 Read me first -->
+      <section class="doc" id="start" data-n="00">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 00</div>
+        <h1 data-title="Read me first">Read me first.</h1>
+        <p class="lead"><span class="gl"><svg class="hlogo" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" role="img" aria-label="Basis"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g1" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg><svg class="hlogo ghost g2" viewBox="0 -0.8 33.05 7.8" height="16" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/><rect x="6.15" y="0" width="1.7" height="7"/><rect x="6.15" y="0" width="4" height="1.7"/><rect x="6.15" y="2.65" width="4" height="1.7"/><rect x="6.15" y="5.3" width="4" height="1.7"/><rect x="9.45" y="1.7" width="1.7" height="0.95"/><rect x="9.45" y="4.35" width="1.7" height="0.95"/><rect x="12.45" y="0" width="1.7" height="7"/><rect x="15.75" y="0" width="1.7" height="7"/><rect x="12.45" y="0" width="5" height="1.7"/><rect x="12.45" y="2.65" width="5" height="1.7"/><rect x="18.75" y="0" width="5" height="1.7"/><rect x="18.75" y="0" width="1.7" height="4.35"/><rect x="18.75" y="2.65" width="5" height="1.7"/><rect x="22.05" y="2.65" width="1.7" height="4.35"/><rect x="18.75" y="5.3" width="5" height="1.7"/><rect x="25.05" y="0.9" width="1.7" height="6.1"/><rect x="25.68" y="-0.7" width="0.45" height="1.6"/><rect x="28.05" y="0" width="5" height="1.7"/><rect x="28.05" y="0" width="1.7" height="4.35"/><rect x="28.05" y="2.65" width="5" height="1.7"/><rect x="31.35" y="2.65" width="1.7" height="4.35"/><rect x="28.05" y="5.3" width="5" height="1.7"/></svg></span> is a prop firm with the bank taken out. You trade a simulated account at live Hyperliquid prices. When you make money, a contract on Arbitrum pays you 80% in USDC. Nobody signs off on it and nobody can hold it back.</p>
+        <div class="dspec" id="dxSpec"></div>
+        <h2 id="start-contract">Why a contract and not a company account</h2>
+        <p>A normal prop firm keeps the money in a bank account you cannot see and pays when it decides to. Here the money sits in a contract that only knows how to do three things: accept fees, accept harvested token tax, and pay a request that has survived a public 24-hour window. The engine cannot reach in and take any of it. Neither can we. That is the whole pitch.</p>
+        <p>Every hour the engine also publishes a fingerprint of every account to the chain. Your balance is committed before any payout decision is made, so a dispute has something exact to argue about.</p>
+        <h2 id="start-who">Who this is written for</h2>
         <ul>
-          <li><b>Capital is simulated.</b> No order you place is sent to any exchange. Fills are computed against live depth so the prices are honest, and the market never moves because of you.</li>
-          <li><b>Payouts are real.</b> 80% of gross profit on a funded account, paid in native <span class="bl"><img src="/assets/brand/usdc.svg" alt="" width="14" height="14">USDC</span> from the <code>PayoutPool</code> contract, on demand, with no minimum trading days and no cooldown.</li>
-          <li><b>Rules are public.</b> Two numbers matter: a daily floor and a total floor. There is no consistency rule, no mandatory stop loss, no news restriction and no weekend lock.</li>
-          <li><b>No KYC to trade.</b> Sign in with a wallet or an email. One identity check applies before cumulative payouts pass $10,000, to keep one person on one set of accounts.</li>
+          <li><b>Traders.</b> Chapters 01 to 06 are the product: how to get in, what the lines are, what is allowed, how you get paid.</li>
+          <li><b>Sceptics.</b> Chapters 07 to 10 are the money and the trust model: the pool, the audit trail, the token tax, why there is no KYC.</li>
+          <li><b>Builders.</b> Chapters 11 and 12 are what we are building next and the API you can build on.</li>
         </ul>
-        <h2 id="welcome-plans">The four accounts</h2>
-        <table>
-          <thead><tr><th>Plan</th><th>Evaluation</th><th>Target</th><th>Daily loss</th><th>Total loss</th><th>Lifetime</th><th>Payouts</th></tr></thead>
-          <tbody>
-            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Instant</td><td>None</td><td>—</td><td>3%</td><td>6%</td><td>90 days</td><td>Every 5 days, 1–5% of size</td></tr>
-            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>1-Step Open</td><td>1 step</td><td>10%</td><td>3%</td><td>6%</td><td>Unlimited</td><td>On demand from $25</td></tr>
-            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>1-Step Pro</td><td>1 step</td><td>12%</td><td>3%</td><td>5%</td><td>Unlimited</td><td>On demand from $25</td></tr>
-            <tr><td><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>1-Step Swift</td><td>1 step</td><td>9%</td><td>3%</td><td>3%</td><td>Unlimited</td><td>On demand from $25</td></tr>
-          </tbody>
-        </table>
-        <p>Every plan carries the 80/20 split. A 90/10 split is a checkbox at checkout for 20% more on the fee.</p>
+        <div class="callout"><b>Where we are.</b> The build is finished and in testing on a private chain. The token launches first so the tax can fill the pool. The prop opens after, small, and grows with the pool. Chapter 11 has the sequence.</div>
       </section>
 
-      <section class="doc" id="getting-started" data-group="Start here">
-        <h1>Getting started</h1>
-        <p class="lead">From nothing to a funded account in three steps. There is no form longer than a wallet signature.</p>
-        <h2 id="gs-signin">Sign in</h2>
+      <!-- 01 The loop -->
+      <section class="doc" id="loop" data-n="01">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 01</div>
+        <h1>The loop</h1>
+        <p class="lead">Sign in, buy, trade, pass, get paid, repeat. Nine stops. Open one to read it; the panel next to it shows where the money goes at that stop.</p>
+        <div class="dxflow">
+          <ol class="dxsteps" id="dxSteps"></ol>
+          <div class="dxdiag" id="dxDiag">
+            <div class="dxdiag-head"><span id="dxDiagTitle">Where the money goes</span><label class="toggle"><input type="checkbox" id="dxRef" checked> <b>with a referrer</b></label></div>
+            <div id="dxDiagSvg"></div>
+            <p class="dxdiag-note" id="dxDiagNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Accounts -->
+      <section class="doc" id="accounts" data-n="02">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 02 <span class="rsrc" id="plansSource">static copy</span></div>
+        <h1>Accounts</h1>
+        <p class="lead">Four plans. Four sizes. One price, paid once, in USDC. Instant is funded from the first trade and pays on a cycle. The 1-Step plans have one target, no clock, and pay whenever you ask.</p>
+        <h2 id="accounts-pick">Pick one</h2>
+        <div class="dxpick" id="dxPick">
+          <div class="seg" id="dxPickPlan" role="group" aria-label="Plan"></div>
+          <div class="seg" id="dxPickSize" role="group" aria-label="Size"></div>
+          <div class="dxpick-out" id="dxPickOut"></div>
+        </div>
+        <h2 id="accounts-table">Every plan on one line</h2>
+        <table id="dxPlanTable"><thead><tr><th>Plan</th><th>Target</th><th>Daily line</th><th>Hard line</th><th>Clock</th><th>Pays</th><th>$5K</th><th>$10K</th><th>$25K</th><th>$50K</th></tr></thead><tbody></tbody></table>
+        <h2 id="accounts-pays">What a payout pays</h2>
+        <p>On a funded account, profit above the account's size is gross. 80% of gross is yours. The contract splits the other 20% the moment it pays: referrer first if you have one, then insurance, then the treasury.</p>
+        <div class="dxcalc" id="dxCalc">
+          <div class="dxcalc-in">
+            <label>Gross profit (USDC)<input type="number" id="dxGross" min="0" step="50" value="800"></label>
+            <label class="toggle"><input type="checkbox" id="dxCalcRef" checked> <b>referred account</b></label>
+          </div>
+          <div class="dxcalc-out" id="dxCalcOut"></div>
+        </div>
+        <h2 id="accounts-limits">How much one person can hold</h2>
+        <p id="dxCaps"></p>
+      </section>
+
+      <!-- 03 Risk lines -->
+      <section class="doc" id="lines" data-n="03">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 03 <span class="rsrc" id="rulesSource">static copy</span></div>
+        <h1>Risk lines</h1>
+        <p class="lead">Two lines under your equity. One moves every day, one never moves. Touch either on any tick and the account is done. Drag the equity below to see them.</p>
+        <div class="dxlines" id="dxLines">
+          <div class="dxlines-head"><span id="dxLinesTitle"></span><span class="dxlines-state" id="dxLinesState"></span></div>
+          <div id="dxLinesSvg"></div>
+          <div class="dxlines-ctl">
+            <label>Equity now<span class="v" id="dxEqV"></span><input type="range" id="dxEq" min="0" max="1000" value="620"></label>
+            <label>Paid out today<span class="v" id="dxPaidV"></span><input type="range" id="dxPaid" min="0" max="1000" value="0" step="25"></label>
+          </div>
+          <div class="dxlines-out" id="dxLinesOut"></div>
+        </div>
+        <h2 id="lines-daily">The daily line</h2>
+        <p>At 00:00 UTC the engine reads your balance and draws the daily line 3% under it. It stays there for the day. If you got a payout today, the balance it uses is the balance plus what was paid, so a payout can never lower your line. Tomorrow it is redrawn from tomorrow's balance, up or down.</p>
+        <h2 id="lines-hard">The hard line</h2>
+        <p>The hard line is a fixed share of the account's size, drawn once on day one: 6% under size on Instant and Open, 5% on Pro, 3% on Swift. It does not trail. Make 40% and the hard line is exactly where it was.</p>
+        <h2 id="lines-equity">What equity means here</h2>
+        <p>Equity is balance plus the open P&amp;L of every position at the venue mark price, after fees and funding so far. The lines are checked against equity on every tick, around the clock. Open positions count. A position that is under water at 03:00 on a Sunday counts.</p>
+        <div class="dxworked" id="dxWorked"></div>
+        <h2 id="lines-end">When a line is touched</h2>
+        <p>Every position closes at simulated market and the account goes to <code>suspended</code>. It does not trade again. A funded account that touches a line forfeits nothing already paid; a request that has not paid yet is cancelled. You can buy a new account at any time.</p>
+      </section>
+
+      <!-- 04 Execution -->
+      <section class="doc" id="execution" data-n="04">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 04</div>
+        <h1>Execution</h1>
+        <p class="lead">Fills come from the live Hyperliquid order book, level by level. The price is honest because it is theirs. The market never moves because of you, because nothing is sent to it.</p>
+        <h2 id="execution-margin">Margin and leverage</h2>
+        <dl class="rdl" id="dxMargin"></dl>
+        <h2 id="execution-orders">Order types</h2>
+        <ul>
+          <li><b>Market.</b> Walks the latest book from the top, level by level, up to your notional. You pay the size-weighted average. If the book cannot absorb the size the order is refused whole with <code>insufficient_depth</code>. There are no partial fills.</li>
+          <li><b>Limit.</b> Rests until the mid crosses your price, then fills as a market order against that moment's book. A buy triggers when the mid is at or under your price, a sell at or over.</li>
+          <li><b>Stop.</b> The reverse trigger, then a market fill.</li>
+          <li><b>Take profit and stop loss.</b> Stored on the position, triggered on the mark, filled as market. A TP or SL on the wrong side of entry is refused with <code>bad_tp_sl</code>.</li>
+          <li><b>Close.</b> Reduce-only. An opposite order larger than the position flips it. One position per coin.</li>
+        </ul>
+        <h2 id="execution-fees">Fees and funding</h2>
+        <p id="dxFees"></p>
+        <h2 id="execution-liq">Liquidation</h2>
+        <p id="dxLiq"></p>
+        <h2 id="execution-stale">When the feed is late</h2>
+        <p>A price snapshot older than 2.5 seconds refuses new orders with <code>feed_stale</code>. Nothing ever fills against a price the engine knows is old. Lines and liquidation keep being checked on the last good mark.</p>
+      </section>
+
+      <!-- 05 Fair play -->
+      <section class="doc" id="fairplay" data-n="05">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 05</div>
+        <h1>Fair play</h1>
+        <p class="lead">One test: could a real account have made this money the same way? If yes, it is allowed. If the profit only exists because the account is simulated, it is not. The list below is that test written out, and every item is also a detector.</p>
+        <h2 id="fairplay-list">Not allowed</h2>
+        <ol class="rpro" id="dxProhibited"></ol>
+        <p>Allowed, and asked about a lot: the same trade in the same direction on several of your own accounts. Holding through news, funding and weekends. Scalping, as long as the fills were real prices. Trading from a phone. Trading at 4am.</p>
+        <h2 id="fairplay-detectors">What the engine watches</h2>
+        <p>Each detector raises a flag with a score. A score of one freezes payouts on the accounts involved until a person has looked. Lower scores add up. Nothing here closes an account on its own.</p>
+        <table class="dxdetect" id="dxDetectors"><thead><tr><th>Flag</th><th>Pattern</th><th>Effect</th></tr></thead><tbody></tbody></table>
+        <h2 id="fairplay-review">Spot checks, bans, appeals</h2>
+        <p id="dxReview"></p>
+        <p id="dxBans"></p>
+      </section>
+
+      <!-- 06 Getting paid -->
+      <section class="doc" id="payouts" data-n="06">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 06</div>
+        <h1>Getting paid</h1>
+        <p class="lead">Flatten, press Payout, pick wallet or credit. A day later the contract pays you, in order, from what the pool holds. Here is every step between the button and the USDC.</p>
+        <h2 id="payouts-steps">Button to USDC</h2>
+        <ol class="dxreceipt" id="dxReceipt"></ol>
+        <h2 id="payouts-order">The order</h2>
+        <p>Requests pay in the order they became ready. On every tick the keeper walks the line from the front, pays while the pool can cover the trader's 80%, and stops at the first one it cannot. It never skips. The pool page shows your place in the line and whether the pool already covers you.</p>
+        <h2 id="payouts-first">You first</h2>
+        <p>If the pool can cover your 80% but not the other 20%, you are paid and the other shares wait. They settle later, in order, as money comes in. If the pool cannot cover even your 80%, you wait and nobody behind you jumps the line.</p>
+        <h2 id="payouts-available">What the pool can pay with</h2>
+        <p id="dxAvailable"></p>
+        <h2 id="payouts-credit">Taking it as credit</h2>
+        <p>Choose credit instead of a wallet and your 80% stays in the pool as a balance in your name. The other shares pay out as usual. Credit skips the daily payout cap and spends on your next account at the same price. There is no referral commission on an account bought with credit.</p>
+        <h2 id="payouts-instant">Instant accounts</h2>
+        <p>Instant pays on a five-day cycle instead of on demand. Each request is between 1% and 5% of the account size, and the gross you take comes off the balance. Everything else on this page applies.</p>
+        <h2 id="payouts-hold">What an admin can and cannot do</h2>
+        <p>An admin can hold a request before it pays, with a reason that goes into the public audit log. A hold stops a payment. It cannot move money anywhere, and it cannot pay anyone out of order.</p>
+      </section>
+
+      <!-- 07 The pool -->
+      <section class="doc" id="pool" data-n="07">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 07</div>
+        <h1>The pool</h1>
+        <p class="lead">One contract on <span class="bl"><svg class="arb" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5" opacity=".55"/></svg>Arbitrum</span> holds every fee and every harvested token tax. It pays requests in order, as liquidity allows, and never a cent it does not hold.</p>
+        <div class="dxpool" id="dxPool">
+          <div class="dxpool-head"><span class="rsrc" id="dxPoolSrc">example</span><span id="dxPoolWhen"></span></div>
+          <div class="dxpool-grid" id="dxPoolGrid"></div>
+          <div class="dxpool-queue" id="dxPoolQueue"></div>
+        </div>
+        <h2 id="pool-in">What goes in</h2>
+        <ul>
+          <li><b>Account purchases.</b> Checkout keeps nothing. The protocol share goes to the treasury, the referral commission to the referrer if there is one, and the rest into the pool, in one transaction with a public receipt.</li>
+          <li><b>Harvested tax.</b> 70% of every harvest of the token vault. Chapter 09.</li>
+          <li><b>Lost dispute bonds.</b> A bond behind a dispute that fails goes to the insurance line inside the pool.</li>
+        </ul>
+        <h2 id="pool-out">What comes out</h2>
+        <p>Only <code>pay</code> moves money out, only to the trader on a request, only after the window, only in order. Insurance is withdrawn only to the treasury, behind a 7-day timelock, and is never spent on payouts.</p>
+        <h2 id="pool-cap">Capped while unaudited</h2>
+        <div class="callout draft"><b>The contracts have not been audited yet.</b> <span id="dxUnaudited"></span></div>
+        <ul>
+          <li><b>A ceiling.</b> <code>maxPoolBalance</code> is the most the contract will hold. Purchases and funding above it revert. It starts low and goes up as revenue pays for the audit.</li>
+          <li><b>A pause.</b> Admin can pause Checkout and the pool. A pause stops money moving. It cannot move money.</li>
+          <li><b>Narrow keys.</b> The operator key can only queue and cancel requests. The keeper can only pay requests already past their window, under a daily cap. Neither can change splits, prices or the treasury address. Admin is a Safe moving behind a 48-hour timelock.</li>
+          <li><b>The window.</b> Every payout is public for a day before it pays. Anyone with a bond can stop one. That is the backstop for a stolen operator key.</li>
+        </ul>
+        <h2 id="pool-contracts">The contracts</h2>
+        <p>Addresses come from <code>GET /api/chain</code>. On Arbitrum One every address links to Arbiscan.</p>
+        <table class="dxcontracts" id="dxContracts"><thead><tr><th>Contract</th><th>Does</th><th>Address</th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <!-- 08 Audit trail -->
+      <a id="transparency"></a><a id="verify"></a>
+      <section class="doc" id="ledger" data-n="08">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 08</div>
+        <h1>Audit trail</h1>
+        <p class="lead">Once an hour the engine hashes every account into a tree and writes the root to the chain. Your leaf and the path to the root are one request away, and the checker below runs in your browser.</p>
+        <h2 id="ledger-root">How the hourly root is built</h2>
         <ol>
-          <li>Open <a href="https://app.tradeonbasis.com/">the terminal</a> and press <b>Connect</b>. Use a wallet, an email or Google. A wallet is created for email sign-ins so payouts have somewhere to land.</li>
-          <li>Pick a handle. It is what the leaderboard shows; you can change it once a month.</li>
+          <li>Each account becomes one leaf: <code>keccak256(abi.encode(accountId, balanceMicro, equityMicro, statusCode, keccak256(rulesVersion)))</code>. Money is in micro-USD, so $10,000 is <code>10000000000</code>.</li>
+          <li>Leaves are sorted by account id and paired. Each pair hashes as <code>keccak256(min(a,b) ++ max(a,b))</code>. An odd leaf is carried up as it is.</li>
+          <li>The root goes on chain with <code>postRoot(hour, root, accounts, rulesVersion)</code>. One per hour. It cannot be rewritten.</li>
+          <li>A payout request carries the latest root and a hash of your whole fill history, so a dispute has a fixed thing to point at.</li>
         </ol>
-        <h2 id="gs-buy">Buy an account</h2>
+        <h2 id="ledger-proof">Get your path</h2>
+        <pre><code>GET /api/accounts/:id/proof        (Authorization: Bearer &lt;token&gt;)
+{ "hour": 499240, "root": "0x7c42...0514", "index": 2,
+  "leaf": { "accountId": 3, "balance": "10000.000000", "equity": "10118.420000", "status": 2, "rulesVersion": "2.0.0", "hash": "0x9a1c..." },
+  "proof": ["0x5e3f...", "0xb021..."] }</code></pre>
+        <p>Compare <code>root</code> with the chain's copy for that hour (<code>LedgerRegistry.roots(hour)</code>) and with <code>GET /api/roots</code>. Then paste the leaf hash, the path and the root below.</p>
+        <h2 id="ledger-check">Check a path</h2>
+        <div class="dxverify" id="dxVerify">
+          <label>Leaf hash<input type="text" id="dxLeaf" placeholder="0x..." spellcheck="false" autocomplete="off"></label>
+          <label>Path (one hash per line, or a JSON array)<textarea id="dxProof" rows="4" placeholder="0x...&#10;0x..." spellcheck="false"></textarea></label>
+          <label>Root<input type="text" id="dxRoot" placeholder="0x..." spellcheck="false" autocomplete="off"></label>
+          <div class="row"><button class="btn primary small" id="dxVerifyBtn" type="button">Check</button><button class="btn small" id="dxExampleBtn" type="button">Fill an example</button><button class="btn small ghost" id="dxLeafBtn" type="button">Build a leaf from fields</button></div>
+          <div class="dxleaf" id="dxLeafForm" hidden>
+            <label>Account id<input type="text" id="dxLfId" value="3" inputmode="numeric"></label>
+            <label>Balance (USD)<input type="text" id="dxLfBal" value="10000.000000" inputmode="decimal"></label>
+            <label>Equity (USD)<input type="text" id="dxLfEq" value="10118.420000" inputmode="decimal"></label>
+            <label>Status code<input type="text" id="dxLfSt" value="2" inputmode="numeric" title="0 active, 1 passed, 2 funded, 3 suspended, 4 expired, 5 closed, 6 frozen"></label>
+            <label>Rules version<input type="text" id="dxLfRv" value="2.0.0"></label>
+            <button class="btn small" id="dxLfGo" type="button">Compute leaf</button>
+          </div>
+          <div class="dxverify-out" id="dxVerifyOut">Nothing leaves your browser. Keccak-256 and the sorted-pair tree are in this page's script.</div>
+        </div>
+      </section>
+
+      <!-- 09 The token -->
+      <section class="doc" id="token" data-n="09">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 09</div>
+        <h1>The token</h1>
+        <p class="lead">BASIS is an ERC-20 with one job: 3% of every DEX buy and sell lands in a vault, and anyone can press a button that turns the vault into USDC for the pool. It is plumbing, not a promise.</p>
         <ol>
-          <li>Choose a plan and a size: $5K, $10K, $25K or $50K. $100K is coming.</li>
-          <li>Pay the one-time fee in <span class="bl"><img src="/assets/brand/usdc.svg" alt="" width="14" height="14">USDC</span> on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>HyperEVM</span>, or bridge from any chain at checkout (see <a href="#checkout">USDC checkout</a>).</li>
-          <li>The account opens in the same block. The fee is your entire risk; there are no monthly charges and nothing is deducted from a payout.</li>
+          <li><b>The tax.</b> When one side of a transfer is a registered AMM pair, 3% of the tokens go to <code>TaxVault</code>. Wallet to wallet is untaxed. The contract caps the tax at 10%. The vault, treasury, router and pool are exempt.</li>
+          <li><b>The button.</b> Anyone calls <code>harvest(minUsdcOut)</code>. The vault swaps everything it holds to USDC through Uniswap V2 and splits it: 70% to the pool, 0.5% to whoever pressed it, the rest to the treasury.</li>
+          <li><b>The receipt.</b> Every harvest emits <code>Harvested(caller, tokensIn, usdcOut, toPool, toTreasury, bounty)</code> and shows on the pool page with the caller's address.</li>
         </ol>
-        <h2 id="gs-trade">Make the first trade</h2>
-        <ol>
-          <li>Pick a market. Perps on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span>, launches on <span class="bl"><svg class="montra" viewBox="0 0 450 342" aria-hidden="true"><path d="M259.159 89.329L354.471 0.00139487L449.783 0.00490694V157.868L304.024 157.866L449.783 273.104V341.64H331.06L259.159 217.222V341.64H190.623V217.222L118.726 341.604L0.00271331 341.64V273.104L145.755 157.866H0L0.00271331 0.00212551L95.3128 0L190.623 89.329V0.0181332H259.159V89.329Z" fill="currentColor"/></svg>Montra</span>, spot pairs and stock perps all live in one list.</li>
-          <li>Choose leverage, size and optionally a take-profit and stop-loss. Margin per position is capped at 25% of balance.</li>
-          <li>Go long or short. Your equity, the daily floor, the total floor and the target update on every tick.</li>
-        </ol>
-        <div class="callout"><b>Pending payment?</b> If the USDC arrived but the account did not open within two blocks, the transfer is in the queue on <a href="/pool/#ledger">the pool page</a>. It opens by itself; nothing is lost.</div>
+        <h2 id="token-sim">Try a harvest</h2>
+        <div class="dxharvest" id="dxHarvest">
+          <label>Taxed DEX volume since the last harvest<span class="v" id="dxVolV"></span><input type="range" id="dxVol" min="0" max="5000000" step="10000" value="250000"></label>
+          <div class="dxharvest-out" id="dxHarvestOut"></div>
+        </div>
+        <h2 id="token-safe">What the token cannot do</h2>
+        <p>No blacklist. No max wallet. No mint. No pause. The tax cannot go above 10% and the bounty cannot go above 2%. Nothing in <code>BasisToken</code> or <code>TaxVault</code> can send funds anywhere except the pool, the treasury and the caller's bounty. The pool does not depend on it: fees fill the pool from the first sale, and if the token never trades the line is simply longer.</p>
       </section>
 
-      <section class="doc" id="glossary" data-group="Start here">
-        <h1>Glossary</h1>
-        <p class="lead">The words this site uses, and exactly what they mean.</p>
-        <table>
-          <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-          <tbody>
-            <tr><td>Initial size</td><td>The nominal balance an account starts with: $5,000 to $50,000. Floors and targets are measured against it.</td></tr>
-            <tr><td>Equity</td><td>Balance plus open P&amp;L marked at the current mark price, net of fees and funding so far.</td></tr>
-            <tr><td>Daily floor</td><td>97% of the balance at 00:00 UTC, adjusted for payouts that day. Equity at or under it ends the account.</td></tr>
-            <tr><td>Total floor</td><td>A fixed percentage of initial size (94%, 95% or 97% by plan). It never trails up.</td></tr>
-            <tr><td>Target</td><td>The equity level that upgrades an evaluation to funded: initial size plus 9%, 10% or 12%.</td></tr>
-            <tr><td>Mark price</td><td>Hyperliquid's mark for perps, the pool mid for Montra launches. Used for P&amp;L, floors and liquidation.</td></tr>
-            <tr><td>Gross profit</td><td>Equity above initial size on a funded account at the moment you request a payout.</td></tr>
-            <tr><td>Ledger root</td><td>The Merkle root of your full trade history, posted on <code>LedgerRegistry</code> when you request a payout.</td></tr>
-            <tr><td>Reserve</td><td>The pool's floor, currently $30,000. Below it, requests queue and are paid as fees arrive.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="doc" id="plans" data-group="Accounts">
-        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Accounts</div>
-        <h1>Account plans</h1>
-        <p class="lead">One fee, paid once, in USDC. Indicative until the pool parameters are final; the live price is always the one on the card.</p>
-        <table>
-          <thead><tr><th>Size</th><th>Instant</th><th>1-Step Open</th><th>1-Step Pro</th><th>1-Step Swift</th></tr></thead>
-          <tbody>
-            <tr><td>$5,000</td><td>$149</td><td>$39</td><td>$29</td><td>$17</td></tr>
-            <tr><td>$10,000</td><td>$299</td><td>$79</td><td>$59</td><td>$42</td></tr>
-            <tr><td>$25,000</td><td>$699</td><td>$199</td><td>$139</td><td>$99</td></tr>
-            <tr><td>$50,000</td><td>$1,349</td><td>$379</td><td>$259</td><td>$189</td></tr>
-          </tbody>
-        </table>
-        <h2 id="plans-caps">Allocation caps</h2>
+      <!-- 10 Identity -->
+      <section class="doc" id="identity" data-n="10">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 10</div>
+        <h1>Identity</h1>
+        <p class="lead">No KYC. We never see a passport. Three cheaper things stand in for it: the rules you agree to, the detectors in chapter 05, and a person looking before any flagged payout moves.</p>
+        <h2 id="identity-signin">Signing in</h2>
         <ul>
-          <li>Instant: no single account above $25,000; $50,000 combined per person.</li>
-          <li>Funded 1-Step: $200,000 combined per person. Evaluations are uncapped; run as many as you like.</li>
-          <li>Up to 8 open positions per account; margin per position capped at 25% of balance at entry.</li>
+          <li><b>One identity, many wallets.</b> Privy gives you a stable identity from an email, a Google account or a wallet, and an embedded wallet on Arbitrum if you have none, so payouts have somewhere to land. One signature binds a wallet to your session. Every wallet you sign in with is linked to that identity. A wallet already bound to another identity is refused.</li>
+          <li><b>A device id.</b> The terminal keeps a random id in local storage and sends it with every request. The engine hashes your IP with a salt that changes daily. Neither is personal data on its own. Both let the detectors notice two identities on one laptop.</li>
+          <li><b>Caps per identity.</b> Instant $50,000 combined and $25,000 per account; funded 1-Step $200,000 combined. Buy over the cap and the account opens frozen with an <code>allocation</code> flag, never silently.</li>
         </ul>
-        <h2 id="plans-split">The split</h2>
-        <p>80/20 on every plan. Referral commissions come out of the firm's 20%, never yours. The 90/10 upgrade costs 20% more on the fee and applies to every payout for the life of the account.</p>
-        <div class="callout"><b>Worked example, $25K Open.</b> Fee $199. Hit $27,500 → funded. Make $1,200 gross → request → <b>$960 USDC</b> to your wallet, balance resets to $25,000, trade on.</div>
+        <h2 id="identity-data">What we keep</h2>
+        <p>The Privy subject id, the wallets you linked, the device id, the daily IP hash, your fills, and the audit log of anything an admin did to your account. Not your name, not a document, not a selfie. The privacy notice has the full list and what is public on the chain.</p>
       </section>
 
-      <section class="doc" id="instant" data-group="Accounts">
-        <h1>Instant</h1>
-        <p class="lead">No evaluation. The account is funded the moment the fee lands, and the first payout can be requested five days after the first trade.</p>
-        <ul>
-          <li><b>Floors:</b> daily 3%, total 6% of initial size, static.</li>
-          <li><b>Lifetime:</b> 90 days from activation. Unused days are not refunded.</li>
-          <li><b>Payouts:</b> first request 120 hours after the first trade, then 120 hours after the last paid request. Each request is between 1% and 5% of initial size. Anything above 5% is forfeited when the request settles, so request on time.</li>
-          <li><b>Referrals:</b> purchase commission only; no payout commission on Instant.</li>
-        </ul>
+      <!-- 11 Build log -->
+      <section class="doc" id="buildlog" data-n="11">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 11</div>
+        <h1>Build log</h1>
+        <p class="lead">Token first, prop second, no money in. The pool fills from tax before anything is on sale. The prop opens small and the caps go up with the pool. This is the order.</p>
+        <ol class="dxtimeline" id="dxTimeline"></ol>
+        <h2 id="buildlog-campaign">The campaign</h2>
+        <p>Every piece is a canvas that draws itself frame by frame and encodes its own MP4. Same black, same two colours, same type as the terminal.</p>
+        <table class="dxslate" id="dxSlate"><thead><tr><th>#</th><th>Piece</th><th>Length</th><th>Job</th><th>Status</th></tr></thead><tbody></tbody></table>
       </section>
 
-      <section class="doc" id="one-step" data-group="Accounts">
-        <h1>1-Step Open, Pro and Swift</h1>
-        <p class="lead">One evaluation, no time limit, no minimum days. Hit the target and a funded account at the same size opens in the same block, even with positions open.</p>
-        <table>
-          <thead><tr><th></th><th>Open</th><th>Pro</th><th>Swift</th></tr></thead>
-          <tbody>
-            <tr><td>Target</td><td>10%</td><td>12%</td><td>9%</td></tr>
-            <tr><td>Daily floor</td><td>3%</td><td>3%</td><td>3%</td></tr>
-            <tr><td>Total floor</td><td>6% (94% of size)</td><td>5% (95% of size)</td><td>3% (97% of size)</td></tr>
-            <tr><td>Fee, $25K</td><td>$199</td><td>$139</td><td>$99</td></tr>
-            <tr><td>Payout commission to referrers</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-          </tbody>
-        </table>
-        <h2 id="one-step-pass">Passing</h2>
-        <p>The target counts open P&amp;L net of fees and funding. The moment equity touches it, the evaluation freezes, open positions close at available liquidity, and a funded account opens at initial size with a new account ID. Evaluation profit is never paid and does not carry over.</p>
-        <h2 id="one-step-funded">Funded</h2>
-        <p>Same floors, same markets, same leverage. Payouts on demand from $25 of gross profit; every payout resets the balance to initial size. No cap on how much or how often.</p>
+      <!-- 12 API -->
+      <section class="doc" id="api" data-n="12">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 12</div>
+        <h1>API</h1>
+        <p class="lead">REST under <code>/api</code>, a WebSocket at <code>/ws</code>, an admin API under <code>/admin</code>, and a CLI. JSON everywhere. Money travels as decimal strings; prices and sizes as numbers.</p>
+        <h2 id="api-rest">Endpoints</h2>
+        <div class="tabs dxtabs" id="dxApiTabs" role="tablist"></div>
+        <table class="dxapi" id="dxApi"><thead><tr><th>Method</th><th>Path</th><th>Shape</th></tr></thead><tbody></tbody></table>
+        <h2 id="api-auth">Auth</h2>
+        <p>Sign in is SIWE (EIP-4361) with the chain id from <code>/api/chain</code>. Get a nonce, sign the message, post it with the signature and, when Privy is on, the Privy access token. You get a bearer token and an identity. Send <code>Authorization: Bearer &lt;token&gt;</code> and <code>X-Device: &lt;id&gt;</code> on every trader call.</p>
+        <h2 id="api-ws">WebSocket</h2>
+        <pre id="dxWs"></pre>
+        <h2 id="api-errors">Error codes</h2>
+        <p>Every error is <code>{ "error": "human text", "code": "snake_case" }</code> with a 4xx status.</p>
+        <div class="dxcodes" id="dxErrors"></div>
+        <h2 id="api-cli">The CLI</h2>
+        <pre id="dxCli"></pre>
       </section>
 
-      <section class="doc" id="loss-limits" data-group="Accounts">
-        <h1>Loss limits</h1>
-        <p class="lead">Two floors. Both are checked on equity, including open P&amp;L, on every tick. Touch either and the account ends.</p>
-        <h2 id="ll-daily">Daily floor</h2>
-        <pre><code>daily_floor = 0.97 × balance_at_00:00_UTC ± payouts_today
-example     = 0.97 × 25,000 = 24,250</code></pre>
-        <p>Measured against the balance at the UTC midnight roll, after that hour's funding. Resets every day. An account that starts the day at $26,000 has a floor of $25,220, not $24,250.</p>
-        <h2 id="ll-total">Total floor</h2>
-        <pre><code>total_floor = (1 − total_loss) × initial_size
-Open        = 0.94 × 25,000 = 23,500
-Pro         = 0.95 × 25,000 = 23,750
-Swift       = 0.97 × 25,000 = 24,250</code></pre>
-        <p>Static. It is set when the account opens and never moves up as you make money. Payouts reset the balance to initial size, so the floor keeps the same distance below it.</p>
-        <h2 id="ll-breach">What a breach looks like</h2>
-        <ul>
-          <li>Open orders cancelled; positions closed at available liquidity. The closing fill can land below the floor; what counts is the touch.</li>
-          <li>The account moves to <b>Ended</b>. Its history stays visible to you. No payout is possible from it.</li>
-          <li>There is no appeal for a floor breach; the ledger shows the tick. There is no penalty either: buy another account whenever you like.</li>
-        </ul>
-        <h2 id="ll-not">What is not a rule</h2>
-        <p>No consistency score. No minimum trading days. No mandatory stop loss. No news lock, no overnight or weekend restriction, no maximum lot size beyond the 25% margin cap.</p>
-      </section>
-
-      <section class="doc" id="prohibited" data-group="Accounts">
-        <h1>Prohibited behaviour</h1>
-        <p class="lead">Everything here is about one thing: the simulated account must only make money a real account could have made. Accounts are reviewed at random and at every payout request.</p>
-        <ol>
-          <li>Exploiting stale prices, latency, or any error in the fill engine.</li>
-          <li>Wash trading, or trading in a way that only works because the fill is simulated.</li>
-          <li>Offsetting hedges across your own Basis accounts, across firms, or across correlated markets.</li>
-          <li>Copy trading another trader, or being copied, between Basis accounts.</li>
-          <li>Sharing an account; sharing a device, household or IP between different people's accounts.</li>
-          <li>Account cycling: buying accounts to take maximum-risk bets with the expectation that one survives.</li>
-          <li>Trading on information that is not public.</li>
-          <li>Front-running Montra launches with knowledge of an upcoming deploy.</li>
-          <li>Switching strategy between evaluation and funded on a 1-Step account so that the evaluation was not a test of what you trade funded.</li>
-        </ol>
-        <p>Trading the same idea on several of your own accounts in the same direction is allowed. A confirmed breach ends the accounts involved, blocks payouts from them, and goes on the public ledger as a disputed request. Appeals go through Discord with a human on the other side.</p>
-      </section>
-
-      <section class="doc" id="markets" data-group="Trading">
-        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Trading</div>
-        <h1>Markets</h1>
-        <p class="lead">Every market on the list is live, priced from its source every second. The list on <a href="https://app.tradeonbasis.com/">the terminal</a> is the authoritative one.</p>
-        <table>
-          <thead><tr><th>Group</th><th>Source</th><th>What</th><th>Max leverage</th><th>Taker · maker</th></tr></thead>
-          <tbody>
-            <tr><td>Perps</td><td><span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span></td><td>Every perp on the main book, BTC to the newest listing</td><td>Hyperliquid's cap, max 20×</td><td>0.035% · 0.010%</td></tr>
-            <tr><td>Launches</td><td><span class="bl"><svg class="montra" viewBox="0 0 450 342" aria-hidden="true"><path d="M259.159 89.329L354.471 0.00139487L449.783 0.00490694V157.868L304.024 157.866L449.783 273.104V341.64H331.06L259.159 217.222V341.64H190.623V217.222L118.726 341.604L0.00271331 341.64V273.104L145.755 157.866H0L0.00271331 0.00212551L95.3128 0L190.623 89.329V0.0181332H259.159V89.329Z" fill="currentColor"/></svg>Montra</span> on Elysium</td><td>Any <span class="bl"><img src="/assets/brand/uniswap.svg" alt="" width="14" height="14">Uniswap</span> v4 pool past its 30-minute anti-snipe window with ≥ $25K liquidity</td><td>1× long, 1× short</td><td>pool fee + 0.1%</td></tr>
-            <tr><td>Spot</td><td><span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span> spot</td><td>HYPE, PURR and the rest of the spot book, quoted in USDC</td><td>1×</td><td>0.035% · 0.010%</td></tr>
-            <tr><td>Stocks</td><td><span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>Hyperliquid</span> xyz</td><td>Stock, index and commodity perps: NVDA, TSLA, SPX, gold, oil and more</td><td>Hyperliquid's cap, max 10×</td><td>0.035% · 0.010%</td></tr>
-          </tbody>
-        </table>
-        <p>Pools drop out of the tradable set when liquidity falls under the threshold; open positions in them can still be closed. Delisted perps are closed at the final mark.</p>
-      </section>
-
-      <section class="doc" id="orders" data-group="Trading">
-        <h1>Orders</h1>
-        <ul>
-          <li><b>Market.</b> Filled against live depth. If the full size is not available within 0.5% of mid, the order is refused, not partially filled.</li>
-          <li><b>Limit (GTC).</b> Triggers when the mark trades through your price, then fills as a market order at that moment's depth.</li>
-          <li><b>Take profit and stop loss.</b> Attached to a position, triggered on the mark, filled as market. Drag them on the chart or set them in the ticket.</li>
-          <li><b>Launches.</b> Fills are simulated swaps against the pool's constant-product reserves, including the pool fee tier and any anti-snipe fee. Price impact is shown on the ticket before you confirm.</li>
-        </ul>
-      </section>
-
-      <section class="doc" id="margin" data-group="Trading">
-        <h1>Margin &amp; liquidation</h1>
-        <p class="lead">Isolated margin per position. Margin is capped at 25% of balance at entry.</p>
-        <pre><code>notional     = margin × leverage
-liquidation  = entry × (1 ∓ 0.90 / leverage)      // long: minus, short: plus
-example      = 62.70 × (1 − 0.90 / 10) = 57.06</code></pre>
-        <p>A position is liquidated when its open loss reaches 90% of its margin. The whole margin is lost; the remaining 10% covers the simulated close. Liquidation is a loss like any other and counts against both floors.</p>
-      </section>
-
-      <section class="doc" id="funding" data-group="Trading">
-        <h1>Funding</h1>
-        <p>Perp positions pay or receive Hyperliquid's funding rate, charged at every UTC hour boundary on the position's notional at the mark. Launch and spot positions pay no funding. Funding shows on the position and in history as its own line.</p>
-      </section>
-
-      <section class="doc" id="terminal" data-group="Trading">
-        <h1>The terminal</h1>
-        <p class="lead">One screen: markets on the left, chart in the middle, the ticket on the right, the account bar on top. It is the same terminal on <a href="https://app.tradeonbasis.com/">the demo</a> and on a funded account.</p>
-        <ul>
-          <li><b>Account bar.</b> Equity, open P&amp;L, both floors, the target and a progress track between the total floor and the target.</li>
-          <li><b>Chart.</b> 1m, 5m, 15m and 1h candles from the source, a crosshair with price and time, and draggable TP and SL lines with live P&amp;L at each.</li>
-          <li><b>Ticket.</b> Leverage, TP and SL chips, long, short, close. Liquidation distance updates with leverage.</li>
-          <li><b>Activity.</b> The open position, the fill history, and the account's rules in one place so you never have to leave the screen to check them.</li>
-        </ul>
-      </section>
-
-      <section class="doc" id="payouts" data-group="Payouts">
-        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Payouts</div>
-        <h1>Payout requests</h1>
-        <p class="lead">On demand on a funded 1-Step account, from $25 of gross profit, with no first-payout wait and no cooldown. Close all positions and orders first.</p>
-        <div class="callout brand"><span class="bl"><img src="/assets/brand/usdc.svg" alt="" width="14" height="14">USDC</span> Every payout is native USDC on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>HyperEVM</span>, sent by the <code>PayoutPool</code> contract straight to the wallet on your profile. No bank, no third party, no screenshot.</div>
-        <pre><code>gross     = equity − initial_size
-to_you    = gross × 0.80          // 0.90 with the upgrade
-example   = (26,200 − 25,000) × 0.80 = 960 USDC</code></pre>
-        <h2 id="payouts-stages">The four stages</h2>
-        <ol>
-          <li><b>Requested.</b> The risk engine re-checks every rule over the full history and posts the ledger root on <code>LedgerRegistry</code>.</li>
-          <li><b>Verified.</b> A 24-hour window. Anyone can dispute the request against the posted root with a 50 USDC bond. A clean window verifies it.</li>
-          <li><b>Paid.</b> <code>PayoutPool.pay(requestId)</code> sends 80% of gross to your wallet and routes the 20%. The tx hash is recorded on the request.</li>
-          <li><b>Finalized.</b> The indexer confirms the exact transfer. The balance resets to initial size and the request becomes a permanent public record.</li>
-        </ol>
-        <h2 id="payouts-queue">Queueing</h2>
-        <p>If available liquidity is under the request amount, the request waits in order; the queue is public on <a href="/pool/#ledger">the pool page</a>. Traders' 80% is paid before anything goes to the team.</p>
-        <h2 id="payouts-credit">Account credit</h2>
-        <p>Any payout can be taken as account credit instead of USDC, at a 5% discount on the next purchase. Credit never expires and shows on your profile.</p>
-      </section>
-
-      <section class="doc" id="checkout" data-group="Payouts">
-        <h1>USDC checkout</h1>
-        <ul>
-          <li>Fees are paid in native USDC on HyperEVM. From another chain, the checkout bridges for you and the invoice shows the total before you sign.</li>
-          <li>Payouts land in the wallet on your profile. Change it any time; a change takes effect after the next 24-hour window.</li>
-          <li>Fees are non-refundable once trading starts. An account with no trades can be refunded within 24 hours of purchase, less gas.</li>
-        </ul>
-      </section>
-
-      <section class="doc" id="transparency" data-group="Payouts">
-        <h1>Transparency</h1>
-        <p class="lead">Five contracts on <span class="bl hlx"><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg>HyperEVM</span>, one timelock, no custody. Everything on the pool page can be checked against the chain in under a minute.</p>
-        <table>
-          <thead><tr><th>Contract</th><th>Does</th></tr></thead>
-          <tbody>
-            <tr><td><code>PayoutPool</code></td><td>Holds the pool's USDC. Only <code>pay(requestId)</code> can move it, only to the trader on the request.</td></tr>
-            <tr><td><code>Insurance</code></td><td>The $30,000 reserve. Draws only when the pool is under the reserve and a request is due.</td></tr>
-            <tr><td><code>Checkout</code></td><td>Takes fees and routes them: 97% (1-Step) or 99% (Instant) to the pool, the rest to the treasury, referral commissions to referrers.</td></tr>
-            <tr><td><code>LedgerRegistry</code></td><td>Stores a ledger root per request. The hosted ledger file hashes to it.</td></tr>
-            <tr><td><code>Treasury</code></td><td>A 3-of-4 Safe behind a 48-hour timelock. Parameter changes are announced with their calldata before they execute.</td></tr>
-          </tbody>
-        </table>
-        <h2 id="transparency-verify">Verify a payout</h2>
-        <ol>
-          <li>Read <code>balanceOf(PayoutPool)</code> on the USDC contract. It matches the pool page within one block.</li>
-          <li>Pick a request on the ledger. Fetch its root from <code>LedgerRegistry</code>; hash the hosted ledger file and compare.</li>
-          <li>Open the tx hash on a Paid row. It is a plain USDC transfer from the pool to the trader for 80% of gross, to the cent.</li>
-        </ol>
-      </section>
-
-      <section class="doc" id="referrals" data-group="Community">
-        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Community</div>
-        <h1>Referrals</h1>
-        <ul>
-          <li>15% of every purchase your referrals make, in USDC, paid with the purchase.</li>
-          <li>12% of every payout your referrals take on Open and Pro accounts, out of the firm's 20%. Swift and Instant pay purchase commission only.</li>
-          <li>Your referrals get 5% off their first purchase. Links and stats are on your profile.</li>
-        </ul>
-      </section>
-
-      <section class="doc" id="points" data-group="Community">
-        <h1>Basis points</h1>
-        <p>Points accrue for volume traded, accounts passed and traders referred. They show on your profile and the leaderboard. Redeem 10,000 for 5% off a purchase or 18,000 for 10% off. No token is promised, and points are not one.</p>
-      </section>
-
-      <section class="doc" id="support" data-group="Community">
-        <h1>Support</h1>
-        <p>Discord is the front door; a human answers within the day. Disputes and appeals go through a ticket there, with the request ID. Status for the pool, the indexer and the price feeds is on the pool page. If a rule is not in these docs, it is not a rule.</p>
-        <div class="row"><a class="btn primary" href="https://app.tradeonbasis.com/">Open the terminal</a><a class="btn" href="/pool/">See the pool</a></div>
+      <!-- 13 Questions -->
+      <section class="doc" id="questions" data-n="13">
+        <div class="eyebrow"><svg class="bmark" viewBox="-0.4 -0.4 5 7.8" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.62" y="0.2" width="0.45" height="4.2" fill="var(--down, #ff5a5a)"/><rect x="0" y="1.0" width="1.7" height="2.4" fill="var(--down, #ff5a5a)"/><rect x="3.12" y="1.2" width="0.45" height="5.8" fill="var(--up, #37d67a)"/><rect x="2.5" y="2.4" width="1.7" height="4.0" fill="var(--up, #37d67a)"/></svg>Chapter 13</div>
+        <h1>Questions</h1>
+        <p class="lead">What people ask before they buy, with the number that applies. Then the words this site uses, defined once.</p>
+        <div class="faq dxfaq" id="dxFaq"></div>
+        <h2 id="questions-terms">Terms, defined</h2>
+        <div class="dterms" id="dxTerms"></div>
+        <div class="row"><a class="btn primary" href="https://app.tradeonbasis.com/">Open the terminal</a><a class="btn" href="/pool/">See the pool</a><a class="btn" href="/rules/">Rules sheet</a></div>
       </section>
     </article>
 
-    <aside class="dtoc" id="dtoc"><b>On this page</b><div id="tocList"></div></aside>
+    <aside class="dtoc dread" id="dtoc">
+      <div class="dread-head"><b>Readout</b><small id="dreadN">00</small></div>
+      <div class="dread-kv" id="dreadKv"></div>
+      <div id="tocList"></div>
+    </aside>
   </div>
 </main>
 <footer class="site-footer spot sweep" id="footer">
@@ -365,12 +396,12 @@ example   = (26,200 − 25,000) × 0.80 = 960 USDC</code></pre>
         <a class="powered" href="https://hyperliquid.xyz" target="_blank" rel="noopener"><span>Powered by</span><svg class="hl" viewBox="4 3 16 18" aria-hidden="true"><path fill="currentColor" d="M20 11.942a9 9 0 0 1-.8 3.795c-.772 1.72-2.62 3.127-4.309 1.63-1.377-1.22-1.632-3.698-3.695-4.06-2.729-.333-2.795 2.854-4.578 3.214-1.987.407-2.646-2.96-2.617-4.488.03-1.529.433-3.678 2.16-3.678 1.987 0 2.121 3.031 4.644 2.867 2.498-.172 2.542-3.325 4.174-4.675 1.408-1.166 3.065-.311 3.894 1.093.769 1.298 1.107 2.822 1.124 4.302z"/></svg><b>Hyperliquid</b></a>
       </div>
       <nav class="fcol" aria-label="Product"><b>Product</b><a href="https://app.tradeonbasis.com/">Terminal</a><a href="/#try">Try a trade</a><a href="/#pricing">Accounts</a><a href="/#calculator">Payout calculator</a><a href="/pool/">Payout pool</a></nav>
-      <nav class="fcol" aria-label="Trust"><b>Trust</b><a href="/docs/">Docs</a><a href="/docs/#loss-limits">Loss limits</a><a href="/docs/#payouts">Payouts</a><a href="/docs/#transparency">Transparency</a><a href="/#faq">Questions</a></nav>
-      <nav class="fcol" aria-label="Community"><b>Community</b><a href="#" rel="noopener">Discord</a><a href="#" rel="noopener">X</a><a href="#">Affiliates</a><a href="#">Brand kit</a></nav>
+      <nav class="fcol" aria-label="Trust"><b>Trust</b><a href="/docs/">Docs</a><a href="/rules/">Rules</a><a href="/docs/#payouts">Payouts</a><a href="/docs/#transparency">Transparency</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/#faq">Questions</a><a href="#help">Help</a></nav>
+      <nav class="fcol" aria-label="Community"><b>Community</b><a href="#help">Help desk</a><a href="#" rel="noopener">Discord</a><a href="#" rel="noopener">X</a><a href="#">Affiliates</a><a href="#">Brand kit</a></nav>
       <div class="fstat">
         <span class="k">Payout pool</span>
         <b class="num"><span data-count="184320">0</span> <small>USDC</small></b>
-        <span class="k"><i class="live">Live</i> on HyperEVM · paid within 24h</span>
+        <span class="k"><i class="live">Live</i> on Arbitrum · paid in queue order</span>
       </div>
     </div>
     <div class="fbottom">
@@ -382,9 +413,12 @@ example   = (26,200 − 25,000) × 0.80 = 960 USDC</code></pre>
 <script src="/js/hl.js?v=10"></script>
 <script src="/js/montra.js?v=2"></script>
 <script src="/js/core.js?v=13"></script>
-<script src="/js/sim.js?v=5"></script>
+<script src="/js/sim.js?v=7"></script>
 <script src="/js/type.js?v=4"></script>
 <script src="/js/fx.js?v=15"></script>
-<script src="/js/docs.js?v=3"></script>
+<script>window.BASIS_API='https://api.tradeonbasis.com'</script>
+<script src="/js/docs.js?v=5"></script>
+<script src="/js/help.js?v=1"></script>
+<link rel="stylesheet" href="/css/gate.css?v=1"><script src="/js/gate.js?v=1"></script>
 </body>
 </html>
